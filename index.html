@@ -1,165 +1,346 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rudy — الترجمة الفورية لنظام ويندوز</title>
+  <title>rudy — Instant Desktop Translator</title>
   <style>
     :root {
-      --bg: #0f0f13;
-      --card: #16161a;
-      --border: #2c2c34;
+      --bg: #0b0d12;
+      --card: #141720;
+      --subcard: #1a1e2a;
+      --border: #252a38;
       --text: #f4f4f5;
       --muted: #a1a1aa;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #60a5fa;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --badge-bg: #172554;
+      --badge-text: #93c5fd;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 40px 16px;
+      font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      padding: 24px 16px 40px;
+      display: flex;
+      justify-content: center;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
+
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .hero {
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .lang-btn {
       background: var(--card);
+      color: var(--badge-text);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 28px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      background: #1e293b;
-      color: var(--accent);
-      border: 1px solid #334155;
-      padding: 4px 12px;
       border-radius: 999px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 14px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
     }
-    h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-      color: #ffffff;
+
+    .lang-btn:hover {
+      background: var(--subcard);
+      border-color: #3b82f6;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 540px;
-      margin: 0 auto 26px;
-    }
-    .download-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-      padding: 14px 32px;
-      border-radius: 10px;
-      transition: background 0.2s;
-    }
-    .download-btn:hover { background: var(--primary-hover); }
-    .meta {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .section {
+
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
+      padding: 28px 24px;
     }
-    .section h2 {
-      font-size: 19px;
-      margin-bottom: 14px;
-      color: #ffffff;
+
+    .hero {
+      text-align: center;
     }
-    .steps {
-      padding-right: 20px;
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #1e40af;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
       color: var(--muted);
+      font-size: 16px;
+      max-width: 580px;
+      margin: 0 auto 24px;
     }
-    .steps li { margin-bottom: 10px; }
-    .steps strong { color: var(--text); }
-    .steps a { color: var(--accent); text-decoration: none; }
-    .steps a:hover { text-decoration: underline; }
-    .features {
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 10px;
+      transition: background 0.18s, transform 0.12s;
+    }
+
+    .dl-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .steps {
+      list-style: decimal;
+      padding-inline-start: 22px;
+      color: #e4e4e7;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .steps a {
+      color: var(--badge-text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .steps a:hover {
+      text-decoration: underline;
+    }
+
+    .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
     }
-    .feat {
-      background: #1c1c22;
+
+    .feature-box {
+      background: var(--subcard);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
     }
-    .feat h3 { font-size: 15px; margin-bottom: 4px; color: #fff; }
-    .feat p { font-size: 13px; color: var(--muted); }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
     footer {
       text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 28px;
+      color: #71717a;
+      font-size: 12.5px;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <div class="badge">الإصدار 1.1 • Windows 10 / 11 (64-bit)</div>
-      <h1>rudy للترجمة الفورية</h1>
-      <p class="subtitle">
-        تطبيق سطح مكتب خفيف يعمل في الخلفية؛ ظلّل أي نص في أي برنامج أو متصفح أو ملف PDF واضغط الاختصار لتظهر لك الترجمة الفورية في ثانية.
-      </p>
-      <a class="download-btn" href="https://github.com/TSMcorp/rudy/releases/download/v1.1/rudy-setup.exe">
-        ⬇ تحميل rudy لنظام ويندوز (v1.1)
-      </a>
-      <div class="meta">حجم الملف: 27.4 MB • مجاني ويعتمد على مفتاح Gemini API الخاص بك</div>
+  <div class="wrap">
+    <div class="top-bar">
+      <button id="langToggle" class="lang-btn" type="button">العربية</button>
     </div>
 
-    <div class="section">
-      <h2>طريقة التثبيت والتفعيل في دقيقة واحدة</h2>
-      <ol class="steps">
-        <li>حمّل ملف <strong>rudy-setup.exe</strong> من الزر أعلاه وثبّته على جهازك.</li>
-        <li>احصل على مفتاح API مجاني من منصة <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>.</li>
-        <li>اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة في شريط المهام واختر <strong>الإعدادات ⚙</strong> ثم <strong>التفعيل 🔑</strong> وألصق المفتاح.</li>
-        <li>ظلّل أي نص في أي مكان واضغط <strong>F2</strong> (أو الاختصار الذي تحدده) للترجمة الفورية.</li>
-      </ol>
-    </div>
+    <section class="card hero">
+      <div id="versionBadge" class="badge">v1.4 • Windows 10 / 11 (64-bit)</div>
+      <h1 id="heroTitle">rudy Instant Translator</h1>
+      <p id="heroSubtitle" class="subtitle"></p>
+      <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe"></a>
+      <p id="heroMeta" class="meta"></p>
+    </section>
 
-    <div class="section">
-      <h2>أبرز المميزات</h2>
-      <div class="features">
-        <div class="feat">
-          <h3>⚡ ترجمة في أي مكان</h3>
-          <p>يعمل داخل المتصفحات، ملفات PDF، الألعاب، وبرامج المحادثة دون نسخ ولصق يدوي.</p>
-        </div>
-        <div class="feat">
-          <h3>💡 وضع «اشرح لي»</h3>
-          <p>يشرح المصطلحات والأمثال والسياق المقصود ببساطة بدل الترجمة الحرفية.</p>
-        </div>
-        <div class="feat">
-          <h3>📖 قاموس محلي مدمج</h3>
-          <p>يستمر في ترجمة الكلمات الأساسية تلقائياً حتى عند انقطاع الإنترنت.</p>
-        </div>
-      </div>
-    </div>
+    <section class="card">
+      <h2 id="setupTitle"></h2>
+      <ol id="setupSteps" class="steps"></ol>
+    </section>
 
-    <footer>
-      rudy Desktop Translator • TSMcorp
-    </footer>
+    <section class="card">
+      <h2 id="featuresTitle"></h2>
+      <div id="featuresGrid" class="features-grid"></div>
+    </section>
+
+    <footer>rudy Desktop Translator • TSMcorp</footer>
   </div>
+
+  <script>
+    const ALLOWED_PREFIX = "https://github.com/TSMcorp/rudy/";
+    let currentVersion = "1.4";
+    let currentDownloadUrl = "https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe";
+
+    const COPY = {
+      en: {
+        dir: "ltr",
+        toggleLabel: "العربية",
+        pageTitle: "rudy — Instant Desktop Translator",
+        badge: (v) => `v${v} • Windows 10 / 11 (64-bit)`,
+        heroTitle: "rudy Instant Translator",
+        heroSubtitle: "A lightweight desktop app that runs quietly in the background. Highlight any text in any browser, PDF, or desktop app and press your shortcut for an instant translation.",
+        dlBtn: (v) => `⬇ Download rudy for Windows (v${v})`,
+        heroMeta: "Free • Powered by your own Gemini API key",
+        setupTitle: "Setup & Activation in 1 Minute",
+        steps: [
+          'Download <strong>rudy-setup.exe</strong> using the button above and install it on your PC.',
+          'Get a free API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+          'Right-click the <strong>rudy</strong> icon in the system tray next to the clock → <strong>⚙ Settings</strong> → <strong>🔑 Activation</strong> and paste your key.',
+          'Highlight any text anywhere and press <strong>F2</strong> (or your custom shortcut) to translate instantly.'
+        ],
+        featuresTitle: "Key Features",
+        features: [
+          {
+            title: "⚡ Translate Anywhere",
+            desc: "Works across browsers, PDF files, documents, and chat apps without manual copy and paste."
+          },
+          {
+            title: "💡 Explain Mode",
+            desc: "Explains idioms, technical terms, and intended context clearly instead of literal translation."
+          },
+          {
+            title: "📖 Built-in Offline Dictionary",
+            desc: "Keeps translating core English–Arabic words automatically even when you lose internet connection."
+          }
+        ]
+      },
+      ar: {
+        dir: "rtl",
+        toggleLabel: "English",
+        pageTitle: "rudy للترجمة الفورية",
+        badge: (v) => `الإصدار ${v} • Windows 10 / 11 (64-bit)`,
+        heroTitle: "rudy للترجمة الفورية",
+        heroSubtitle: "تطبيق سطح مكتب خفيف يعمل في الخلفية؛ ظلّل أي نص في أي برنامج أو متصفح أو ملف PDF واضغط الاختصار لتظهر لك الترجمة الفورية في ثانية.",
+        dlBtn: (v) => `⬇ تحميل rudy لنظام ويندوز (v${v})`,
+        heroMeta: "مجاني • يعتمد على مفتاح Gemini API الخاص بك",
+        setupTitle: "طريقة التثبيت والتفعيل في دقيقة واحدة",
+        steps: [
+          'حمّل ملف <strong>rudy-setup.exe</strong> من الزر أعلاه وثبّته على جهازك.',
+          'احصل على مفتاح API مجاني من منصة <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.',
+          'اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة في شريط المهام واختر <strong>⚙ الإعدادات</strong> ثم <strong>🔑 التفعيل</strong> وألصق المفتاح.',
+          'ظلّل أي نص في أي مكان واضغط <strong>F2</strong> (أو الاختصار الذي تحدده) للترجمة الفورية.'
+        ],
+        featuresTitle: "أبرز المميزات",
+        features: [
+          {
+            title: "⚡ ترجمة في أي مكان",
+            desc: "يعمل داخل المتصفحات، ملفات PDF، المستندات، وبرامج المحادثة دون نسخ ولصق يدوي."
+          },
+          {
+            title: "💡 وضع «اشرح لي»",
+            desc: "يشرح المصطلحات والأمثال والسياق المقصود ببساطة بدل الترجمة الحرفية."
+          },
+          {
+            title: "📖 قاموس محلي مدمج",
+            desc: "يستمر في ترجمة الكلمات الأساسية تلقائياً حتى عند انقطاع الإنترنت."
+          }
+        ]
+      }
+    };
+
+    function detectInitialLang() {
+      const saved = localStorage.getItem("rudy_lang");
+      if (saved === "ar" || saved === "en") return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      return browserLang.startsWith("ar") ? "ar" : "en";
+    }
+
+    let currentLang = detectInitialLang();
+
+    function render() {
+      const t = COPY[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+
+      document.getElementById("langToggle").textContent = t.toggleLabel;
+      document.getElementById("versionBadge").textContent = t.badge(currentVersion);
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+
+      const dlBtn = document.getElementById("downloadBtn");
+      dlBtn.textContent = t.dlBtn(currentVersion);
+      dlBtn.href = currentDownloadUrl;
+
+      document.getElementById("heroMeta").textContent = t.heroMeta;
+      document.getElementById("setupTitle").textContent = t.setupTitle;
+      document.getElementById("setupSteps").innerHTML = t.steps.map((s) => `<li>${s}</li>`).join("");
+
+      document.getElementById("featuresTitle").textContent = t.featuresTitle;
+      document.getElementById("featuresGrid").innerHTML = t.features
+        .map((f) => `<div class="feature-box"><div class="feature-title">${f.title}</div><div class="feature-desc">${f.desc}</div></div>`)
+        .join("");
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      localStorage.setItem("rudy_lang", currentLang);
+      render();
+    });
+
+    async function syncLatestVersion() {
+      try {
+        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.version === "string" && data.version.trim()) {
+          currentVersion = data.version.trim();
+        }
+        if (data && typeof data.download_url === "string" && data.download_url.startsWith(ALLOWED_PREFIX)) {
+          currentDownloadUrl = data.download_url.trim();
+        }
+        render();
+      } catch (_) {}
+    }
+
+    render();
+    syncLatestVersion();
+  </script>
 </body>
 </html>
