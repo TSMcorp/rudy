@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rudy — الترجمة الفورية لنظام ويندوز</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #16161a;
+      --border: #2c2c34;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 16px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: #1e293b;
+      color: var(--accent);
+      border: 1px solid #334155;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+      margin: 0 auto 26px;
+    }
+    .download-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 32px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .download-btn:hover { background: var(--primary-hover); }
+    .meta {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .steps {
+      padding-right: 20px;
+      color: var(--muted);
+    }
+    .steps li { margin-bottom: 10px; }
+    .steps strong { color: var(--text); }
+    .steps a { color: var(--accent); text-decoration: none; }
+    .steps a:hover { text-decoration: underline; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .feat {
+      background: #1c1c22;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .feat h3 { font-size: 15px; margin-bottom: 4px; color: #fff; }
+    .feat p { font-size: 13px; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">الإصدار 1.1 • Windows 10 / 11 (64-bit)</div>
+      <h1>rudy للترجمة الفورية</h1>
+      <p class="subtitle">
+        تطبيق سطح مكتب خفيف يعمل في الخلفية؛ ظلّل أي نص في أي برنامج أو متصفح أو ملف PDF واضغط الاختصار لتظهر لك الترجمة الفورية في ثانية.
+      </p>
+      <a class="download-btn" href="https://github.com/TSMcorp/rudy/releases/download/v1.1/rudy-setup.exe">
+        ⬇ تحميل rudy لنظام ويندوز (v1.1)
+      </a>
+      <div class="meta">حجم الملف: 27.4 MB • مجاني ويعتمد على مفتاح Gemini API الخاص بك</div>
+    </div>
+
+    <div class="section">
+      <h2>طريقة التثبيت والتفعيل في دقيقة واحدة</h2>
+      <ol class="steps">
+        <li>حمّل ملف <strong>rudy-setup.exe</strong> من الزر أعلاه وثبّته على جهازك.</li>
+        <li>احصل على مفتاح API مجاني من منصة <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>.</li>
+        <li>اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة في شريط المهام واختر <strong>الإعدادات ⚙</strong> ثم <strong>التفعيل 🔑</strong> وألصق المفتاح.</li>
+        <li>ظلّل أي نص في أي مكان واضغط <strong>F2</strong> (أو الاختصار الذي تحدده) للترجمة الفورية.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>أبرز المميزات</h2>
+      <div class="features">
+        <div class="feat">
+          <h3>⚡ ترجمة في أي مكان</h3>
+          <p>يعمل داخل المتصفحات، ملفات PDF، الألعاب، وبرامج المحادثة دون نسخ ولصق يدوي.</p>
+        </div>
+        <div class="feat">
+          <h3>💡 وضع «اشرح لي»</h3>
+          <p>يشرح المصطلحات والأمثال والسياق المقصود ببساطة بدل الترجمة الحرفية.</p>
+        </div>
+        <div class="feat">
+          <h3>📖 قاموس محلي مدمج</h3>
+          <p>يستمر في ترجمة الكلمات الأساسية تلقائياً حتى عند انقطاع الإنترنت.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      rudy Desktop Translator • TSMcorp
+    </footer>
+  </div>
+</body>
+</html>
