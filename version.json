@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
-  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.2/rudy-setup.exe",
-  "release_notes": "• إضافة نظام فحص التحديثات التلقائي في الخلفية.\n• عرض إشعار فوري عند توفر إصدار جديد.\n• عرض ملاحظات التحديث تلقائياً بعد تثبيت أي نسخة جديدة."
+  "version": "1.3",
+  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.3/rudy-setup.exe",
+  "release_notes": "• توسيع مربع النص تلقائياً للجمل المتوسطة والفقرات الطويلة.\n• إضافة مؤشر نسبة الاستخدام اليومي (0% إلى 100%).\n• إضافة زر الشكوى والإبلاغ السريع المرتبط بالإيميل.\n• إضافة نافذة التعريف السريع عند أول تشغيل."
 }
