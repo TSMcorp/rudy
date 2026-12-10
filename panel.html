@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rudy — لوحة المتابعة الخاصة</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f1115;
+      color: #f4f4f6;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 780px;
+      background: #171a21;
+      border: 1px solid #282d3a;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+    .auth-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    input {
+      flex: 1;
+      background: #0f1115;
+      border: 1px solid #2f3546;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #3b82f6;
+    }
+    button.primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+    button.primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .msg {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #f87171;
+      margin-bottom: 12px;
+    }
+
+    /* تبويبات الأقسام (نفس فكرة إعدادات rudy) */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #242936;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #111318;
+      color: #9ca3af;
+      border: 1px solid #242936;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #1a1e29;
+      color: #e5e7eb;
+    }
+    .tab-btn.active {
+      background: #1e293b;
+      color: #60a5fa;
+      border-color: #3b82f6;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: #111318;
+      border: 1px solid #242936;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .label {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+    .card-head .label {
+      margin-bottom: 0;
+    }
+    .hint {
+      font-size: 10.5px;
+      color: #6b7280;
+    }
+    .period-select {
+      background: #1a1e29;
+      color: #cbd5e1;
+      border: 1px solid #2f3546;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .period-select:focus {
+      border-color: #3b82f6;
+    }
+    .val {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .val-online {
+      color: #22c55e;
+    }
+    .val-new {
+      color: #60a5fa;
+    }
+    .val-err {
+      color: #f87171;
+    }
+
+    /* قسم الإصدارات */
+    .versions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ver-card {
+      background: #111318;
+      border: 1px solid #242936;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .ver-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ver-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .ver-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .ver-stat-item {
+      color: #d1d5db;
+    }
+    .ver-stat-item strong {
+      color: #ffffff;
+      font-size: 15px;
+    }
+    .ver-stat-online {
+      color: #86efac;
+    }
+    .ver-stat-online strong {
+      color: #22c55e;
+      font-size: 15px;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 7px;
+      background: #1d212d;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #3b82f6;
+      border-radius: 4px;
+      transition: width 0.25s ease;
+    }
+    .empty-note {
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+      padding: 24px 10px;
+      background: #111318;
+      border: 1px dashed #242936;
+      border-radius: 10px;
+    }
+    .ver-hint {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #6b7280;
+    }
+
+    .meta {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #242936;
+      font-size: 11.5px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .auth-row { flex-direction: column; }
+      .val { font-size: 24px; }
+      .card { padding: 14px; }
+      .tab-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>لوحة متابعة rudy</h1>
+    <p class="sub">إحصائيات مجهولة الهوية فقط — بدون أي نصوص مترجمة أو مفاتيح API</p>
+
+    <div class="auth-row">
+      <input id="secretInput" type="password" placeholder="أدخل رمز لوحة المتابعة الخاص بك" autocomplete="off" />
+      <button id="loadBtn" class="primary" onclick="loadStats(true)">عرض الأرقام</button>
+    </div>
+    <div id="msg" class="msg"></div>
+
+    <!-- التبويبات -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="users" onclick="switchTab('users')">المستخدمون والمتصلون</button>
+      <button class="tab-btn" data-tab="activity" onclick="switchTab('activity')">الترجمات والأخطاء</button>
+      <button class="tab-btn" data-tab="versions" onclick="switchTab('versions')">الإصدارات والتحديثات</button>
+    </div>
+
+    <!-- القسم 1: المستخدمون والمتصلون -->
+    <div id="tab-users" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="label">إجمالي المستخدمين</div>
+          <div id="totalUsers" class="val">—</div>
+        </div>
+        <div class="card">
+          <div class="label">المستخدمون اليوم</div>
+          <div id="usersToday" class="val">—</div>
+        </div>
+        <div class="card">
+          <div class="label">المتصلون الآن <span class="hint">(آخر 5 د)</span></div>
+          <div id="onlineNow" class="val val-online">—</div>
+        </div>
+        <div class="card">
+          <div class="label">مشتركون جدد اليوم</div>
+          <div id="newUsersToday" class="val val-new">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- القسم 2: الترجمات والأخطاء -->
+    <div id="tab-activity" class="tab-panel">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head">
+            <div class="label">عدد الترجمات</div>
+            <select id="transPeriod" class="period-select" onchange="renderPeriodCards()">
+              <option value="day" selected>آخر يوم</option>
+              <option value="week">آخر أسبوع</option>
+              <option value="month">آخر شهر</option>
+              <option value="year">آخر سنة</option>
+            </select>
+          </div>
+          <div id="transVal" class="val">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="label">عدد الأخطاء</div>
+            <select id="errorsPeriod" class="period-select" onchange="renderPeriodCards()">
+              <option value="day" selected>آخر يوم</option>
+              <option value="week">آخر أسبوع</option>
+              <option value="month">آخر شهر</option>
+              <option value="year">آخر سنة</option>
+            </select>
+          </div>
+          <div id="errorsVal" class="val val-err">—</div>
+        </div>
+
+        <div class="card">
+          <div class="label">إجمالي الترجمات <span class="hint">(الكل)</span></div>
+          <div id="totalTransCard" class="val">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- القسم 3: الإصدارات والتحديثات -->
+    <div id="tab-versions" class="tab-panel">
+      <div id="versionsList" class="versions-list">
+        <div class="empty-note">أدخل رمز لوحة المتابعة لعرض توزيع الإصدارات.</div>
+      </div>
+      <div class="ver-hint">
+        عند تحديث أي مستخدم إلى إصدار أحدث، ينتقل عداد جهازه تلقائياً من الإصدار القديم إلى الإصدار الجديد.
+      </div>
+    </div>
+
+    <div class="meta">
+      <span id="totalTransMeta">إجمالي الترجمات: —</span>
+      <span id="lastSync">آخر تحديث: لم يتم التحميل بعد</span>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://emvtjidptzehqjdtngpy.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_7qT2Wi2nh50GZLo-YzJ1aw_vqt6gxLb";
+    let refreshTimer = null;
+    let lastData = null;
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+    }
+
+    function parseVersionParts(verStr) {
+      const matches = String(verStr || "").match(/\d+/g);
+      return matches ? matches.map(Number) : [0];
+    }
+
+    function compareVersionsDesc(a, b) {
+      const pa = parseVersionParts(a.version);
+      const pb = parseVersionParts(b.version);
+      const len = Math.max(pa.length, pb.length);
+      for (let i = 0; i < len; i++) {
+        const diff = (pb[i] || 0) - (pa[i] || 0);
+        if (diff !== 0) return diff;
+      }
+      return String(b.version || "").localeCompare(String(a.version || ""));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPeriodCards() {
+      if (!lastData) return;
+      const tPeriod = document.getElementById("transPeriod").value;
+      const ePeriod = document.getElementById("errorsPeriod").value;
+      const tVal = lastData[`translations_${tPeriod}`] ?? 0;
+      const eVal = lastData[`errors_${ePeriod}`] ?? 0;
+      document.getElementById("transVal").textContent = Number(tVal).toLocaleString();
+      document.getElementById("errorsVal").textContent = Number(eVal).toLocaleString();
+    }
+
+    function renderVersions(versionsArr, totalUsers) {
+      const container = document.getElementById("versionsList");
+      if (!Array.isArray(versionsArr) || versionsArr.length === 0) {
+        container.innerHTML = `<div class="empty-note">لا توجد بيانات إصدارات مسجّلة حتى الآن.</div>`;
+        return;
+      }
+
+      const sorted = [...versionsArr].sort(compareVersionsDesc);
+      const safeTotal = Math.max(1, Number(totalUsers || 0));
+
+      container.innerHTML = sorted.map((item) => {
+        const rawVer = String(item.version || "غير محدد");
+        const displayVer = /^\d/.test(rawVer) ? `v${rawVer}` : rawVer;
+        const users = Number(item.total_users || 0);
+        const online = Number(item.online_now || 0);
+        const pct = Math.min(100, Math.round((users / safeTotal) * 100));
+
+        return `
+          <div class="ver-card">
+            <div class="ver-top">
+              <span class="ver-badge">${escapeHtml(displayVer)}</span>
+              <div class="ver-stats">
+                <span class="ver-stat-item">المستخدمون: <strong>${users.toLocaleString()}</strong> <span class="hint">(${pct}%)</span></span>
+                <span class="ver-stat-online">متصل الآن: <strong>${online.toLocaleString()}</strong></span>
+              </div>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadStats(manual = false) {
+      const secret = document.getElementById("secretInput").value.trim();
+      const msgEl = document.getElementById("msg");
+      const btn = document.getElementById("loadBtn");
+
+      if (!secret) {
+        msgEl.textContent = "أدخل الرمز الخاص أولاً.";
+        return;
+      }
+
+      if (manual) {
+        btn.disabled = true;
+        msgEl.textContent = "";
+      }
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/rudy_dashboard_stats`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ p_secret: secret })
+        });
+
+        if (!res.ok) {
+          msgEl.textContent = "تعذر جلب البيانات — تحقق من الرمز أو من تنفيذ كود SQL في Supabase.";
+          return;
+        }
+
+        const data = await res.json();
+        lastData = data;
+
+        const totalUsers = Number(data.total_users ?? 0);
+        const totalTrans = Number(data.total_translations ?? 0);
+
+        document.getElementById("totalUsers").textContent = totalUsers.toLocaleString();
+        document.getElementById("usersToday").textContent = Number(data.users_today ?? 0).toLocaleString();
+        document.getElementById("onlineNow").textContent = Number(data.online_now ?? 0).toLocaleString();
+        document.getElementById("newUsersToday").textContent = Number(data.new_users_today ?? 0).toLocaleString();
+        document.getElementById("totalTransCard").textContent = totalTrans.toLocaleString();
+
+        renderPeriodCards();
+        renderVersions(data.versions, totalUsers);
+
+        document.getElementById("totalTransMeta").textContent = `إجمالي الترجمات: ${totalTrans.toLocaleString()}`;
+        document.getElementById("lastSync").textContent = `آخر تحديث: ${new Date().toLocaleTimeString()}`;
+        msgEl.textContent = "";
+
+        if (!refreshTimer) {
+          refreshTimer = setInterval(() => loadStats(false), 15000);
+        }
+      } catch (err) {
+        msgEl.textContent = "تعذر الاتصال بـ Supabase.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("secretInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loadStats(true);
+    });
+  </script>
+</body>
+</html>
