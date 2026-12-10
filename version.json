@@ -1,5 +1,6 @@
 {
-  "version": "1.7",
-  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.7/rudy-setup.exe",
-  "release_notes": "• ربط القياس الصامت ولوحة المتابعة عبر Supabase مع الحفاظ الكامل على الخصوصية (بدون إرسال أي نصوص مترجمة أو مفاتيح API).\n• تحسينات الاستقرار وحماية الحافظة وتنسيق النصوص والاختصارات."
+  "version": "1.8",
+  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.8/rudy-setup.exe",
+  "show_notes": false,
+  "release_notes": ""
 }
