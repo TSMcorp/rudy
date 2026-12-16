@@ -1,6 +1,6 @@
 {
-  "version": "1.8",
-  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.8/rudy-setup.exe",
-  "show_notes": false,
-  "release_notes": ""
+  "version": "1.9",
+  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.9/rudy-setup.exe",
+  "show_notes": true,
+  "release_notes": "• 4 ثيمات جديدة: ليلي، فاتح، تلقائي حسب النظام، وثيم «سماء النجوم».\n• 5 مقاسات متوازنة للعرض والطول وحجم الخط، مع فتح الإعدادات بجانب نافذة الترجمة دون تراكب.\n• تشفير مفتاح API محلياً عبر حماية ويندوز (DPAPI) وحماية الصور وملفات Excel والملفات في الحافظة أثناء الترجمة.\n• تحسين اتجاه الجمل العربية المختلطة بالإنجليزية، وحفظ الأرقام في بطاقات المعاني، وخيار إيقاف دمج سطور PDF للشعر والأكواد.\n• دعم تسجيل الاختصارات بالكيبورد العربي وتعزيز فلتر الخصوصية في وضع مراقبة الحافظة (📋)."
 }
