@@ -379,7 +379,7 @@
       <p id="heroMeta" class="meta">مجاني 100% • خصوصية عالية (مفتاح API خاص بك) • مشفّر محلياً بحماية ويندوز DPAPI</p>
 
       <div id="demoWrap" class="demo-wrap">
-        <video src="demo.mp4" autoplay loop muted playsinline controls onerror="this.parentElement.style.display='none'"></video>
+        <video id="demoVideo" src="demo.mp4" data-src="demo.mp4" autoplay loop muted playsinline controls></video>
       </div>
     </section>
 
@@ -449,6 +449,7 @@
 
   <script>
     (function () {
+      const DEMO_VIDEOS = { ar: "demo.mp4", en: "demo-en.mp4" };
       const VIRUSTOTAL_URL = "";
       const ALLOWED_DL_PREFIX = "https://github.com/TSMcorp/rudy/";
       const ALLOWED_VT_PREFIX = "https://www.virustotal.com/";
@@ -616,6 +617,42 @@
         if (el) el.innerHTML = val;
       }
 
+      var demoVideoEl = document.getElementById("demoVideo");
+      var demoWrapEl = document.getElementById("demoWrap");
+
+      if (demoVideoEl) {
+        demoVideoEl.addEventListener("error", function () {
+          var cur = demoVideoEl.getAttribute("data-src") || "";
+          if (cur !== DEMO_VIDEOS.ar && demoVideoEl.getAttribute("data-fallback") !== "1") {
+            demoVideoEl.setAttribute("data-fallback", "1");
+            demoVideoEl.setAttribute("data-src", DEMO_VIDEOS.ar);
+            demoVideoEl.src = DEMO_VIDEOS.ar;
+            demoVideoEl.load();
+            var p = demoVideoEl.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          } else if (demoWrapEl) {
+            demoWrapEl.style.display = "none";
+          }
+        });
+      }
+
+      function updateDemoVideo(lang) {
+        if (!demoVideoEl) return;
+        var targetSrc = DEMO_VIDEOS[lang] || DEMO_VIDEOS.ar;
+        var currentSrc = demoVideoEl.getAttribute("data-src") || "";
+        var fellBack = demoVideoEl.getAttribute("data-fallback") === "1";
+        if (currentSrc === targetSrc || (lang === "en" && fellBack && currentSrc === DEMO_VIDEOS.ar)) {
+          return;
+        }
+        if (demoWrapEl) demoWrapEl.style.display = "";
+        demoVideoEl.removeAttribute("data-fallback");
+        demoVideoEl.setAttribute("data-src", targetSrc);
+        demoVideoEl.src = targetSrc;
+        demoVideoEl.load();
+        var p = demoVideoEl.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      }
+
       function render() {
         var t = COPY[currentLang] || COPY.ar;
         document.documentElement.lang = currentLang;
@@ -662,6 +699,7 @@
 
         setText("notesTitle", t.notesTitle(currentVersion));
         setText("notesBox", (currentLang === "ar" && remoteNotes) ? remoteNotes : t.defaultNotesList.join(String.fromCharCode(10)));
+        updateDemoVideo(currentLang);
       }
 
       var toggleBtn = document.getElementById("langToggle");
@@ -669,6 +707,7 @@
         toggleBtn.addEventListener("click", function () {
           currentLang = currentLang === "ar" ? "en" : "ar";
           safeSetLang(currentLang);
+          if (demoVideoEl) demoVideoEl.removeAttribute("data-fallback");
           render();
         });
       }
