@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rudy — Instant Desktop Translator for Windows</title>
+  <title>rudy — مترجم ويندوز الفوري</title>
   <link rel="icon" type="image/jpeg" href="icon.jpeg" />
   <meta name="description" content="Free lightweight Windows translator powered by Gemini. Highlight text anywhere and press F2 for instant translation, smart PDF formatting, Explain Mode, and 30-language UI." />
   <meta property="og:title" content="rudy — Instant Desktop Translator" />
@@ -198,11 +198,9 @@
       border: 1px solid var(--border);
       background: #090b11;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      display: none;
     }
 
-    .demo-wrap.visible { display: block; }
-    .demo-wrap img, .demo-wrap video {
+    .demo-wrap video {
       width: 100%;
       display: block;
       max-height: 440px;
@@ -365,58 +363,81 @@
         <img src="icon.jpeg" alt="rudy" class="brand-icon" onerror="this.style.display='none'" />
         <span>rudy</span>
       </div>
-      <button id="langToggle" class="lang-btn" type="button">العربية</button>
+      <button id="langToggle" class="lang-btn" type="button">English</button>
     </header>
 
     <section class="card hero">
-      <div id="versionBadge" class="badge">v1.9.5 • Windows 10 / 11 (64-bit)</div>
-      <h1 id="heroTitle">rudy Instant Translator</h1>
-      <p id="heroSubtitle" class="subtitle"></p>
+      <div id="versionBadge" class="badge">الإصدار v1.9.5 • Windows 10 / 11 (64-bit) • يدعم 30 لغة</div>
+      <h1 id="heroTitle">ظلّل النص. اضغط F2. افهم فوراً.</h1>
+      <p id="heroSubtitle" class="subtitle">مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.</p>
 
       <div class="cta-row">
-        <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe"></a>
-        <a id="vtBtn" class="vt-btn hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe">⬇ تحميل rudy لنظام ويندوز (v1.9.5)</a>
+        <a id="vtBtn" class="vt-btn hidden" href="#" target="_blank" rel="noopener noreferrer">🛡️ تقرير فحص VirusTotal</a>
       </div>
 
-      <p id="heroMeta" class="meta"></p>
+      <p id="heroMeta" class="meta">مجاني 100% • خصوصية عالية (مفتاح API خاص بك) • مشفّر محلياً بحماية ويندوز DPAPI</p>
 
-      <div id="demoWrap" class="demo-wrap"></div>
+      <div id="demoWrap" class="demo-wrap">
+        <video src="demo.mp4" autoplay loop muted playsinline controls onerror="this.parentElement.style.display='none'"></video>
+      </div>
     </section>
 
     <section class="card trust-card">
       <div class="trust-header">
         <span class="trust-icon">🛡️</span>
         <div>
-          <div id="trustTitle" class="trust-title"></div>
-          <p id="trustIntro" class="trust-intro"></p>
+          <div id="trustTitle" class="trust-title">تنبيه سريع قبل التحميل (Microsoft Edge وويندوز SmartScreen)</div>
+          <p id="trustIntro" class="trust-intro">لأن rudy تطبيق مستقل ومجاني لا يحمل شهادة توقيع مدفوعة من مايكروسوفت بعد، قد يطلب منك متصفح Edge أو ويندوز تأكيد التحميل والتشغيل:</p>
         </div>
       </div>
 
       <div class="trust-grid">
         <div class="trust-box">
-          <div id="edgeTitle" class="trust-box-title"></div>
-          <ol id="edgeSteps" class="trust-steps"></ol>
+          <div id="edgeTitle" class="trust-box-title">1. إذا أظهر متصفح Edge أن الملف «غير موثوق»</div>
+          <ol id="edgeSteps" class="trust-steps">
+            <li>مرّر الفأرة على ملف <strong>rudy-setup.exe</strong> في قائمة التنزيلات واضغط <span class="kbd">•••</span>.</li>
+            <li>اختر <strong>الاحتفاظ (Keep)</strong>.</li>
+            <li>اضغط <strong>إظهار المزيد (Show more)</strong> ثم <strong>الاحتفاظ على أي حال (Keep anyway)</strong>.</li>
+          </ol>
         </div>
         <div class="trust-box">
-          <div id="smartTitle" class="trust-box-title"></div>
-          <ol id="smartSteps" class="trust-steps"></ol>
+          <div id="smartTitle" class="trust-box-title">2. عند فتح المثبّت (شاشة ويندوز الزرقاء)</div>
+          <ol id="smartSteps" class="trust-steps">
+            <li>اضغط <strong>معلومات إضافية (More info)</strong> أسفل الرسالة.</li>
+            <li>اضغط <strong>التشغيل على أي حال (Run anyway)</strong> لبدء التثبيت.</li>
+          </ol>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2 id="setupTitle"></h2>
-      <ol id="setupSteps" class="steps"></ol>
+      <h2 id="setupTitle">التثبيت والتفعيل في دقيقة واحدة</h2>
+      <ol id="setupSteps" class="steps">
+        <li>حمّل ملف <strong>rudy-setup.exe</strong> من الزر بالأعلى وثبّته على جهازك.</li>
+        <li>احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</li>
+        <li>اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصق المفتاح.</li>
+        <li>ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> (أو اختصارك المفضل) للترجمة الفورية.</li>
+      </ol>
     </section>
 
     <section class="card">
-      <h2 id="featuresTitle"></h2>
-      <div id="featuresGrid" class="features-grid"></div>
+      <h2 id="featuresTitle">أبرز المميزات في rudy</h2>
+      <div id="featuresGrid" class="features-grid">
+        <div class="feature-box"><div class="feature-title">🌍 واجهة كاملة بـ 30 لغة + دعم RTL</div><div class="feature-desc">تتحول القوائم والإعدادات والتنبيهات تلقائياً للغتك المفضلة من بين 30 لغة، مع دعم كامل للاتجاه من اليمين لليسار للعربية والفارسية والعبرية.</div></div>
+        <div class="feature-box"><div class="feature-title">📄 تنسيق ذكي للـ PDF والشعر والمحادثات</div><div class="feature-desc">يدمج الأسطر المقطوعة في كتب ومقالات PDF ويميّز الشعر والحوار والأكواد، ويزيل تواريخ وأسماء مرسلي واتساب وتلقرام وديسكورد تلقائياً.</div></div>
+        <div class="feature-box"><div class="feature-title">💡 وضع «اشرح لي» و💬 أمثلة الاستخدام</div><div class="feature-desc">يشرح المصطلحات والأمثال والمعاني الخفية بوضوح في سطرين، مع زر لجلب جملة مثال واقعية لأي كلمة مفردة.</div></div>
+        <div class="feature-box"><div class="feature-title">🔒 خصوصية وحفظ كامل للحافظة</div><div class="feature-desc">يحفظ ويعيد الصور وخلايا Excel والملفات في حافظتك دون مسحها، ويتجاهل كلمات المرور ورموز التحقق والبطاقات تلقائياً.</div></div>
+        <div class="feature-box"><div class="feature-title">🎨 5 ثيمات وشفافية ذكية عند التثبيت</div><div class="feature-desc">ليلي، فاتح، النظام، سماء النجوم، وورقي دافئ مع 5 مقاسات، وتخفيف تلقائي لشفافية النافذة المثبّتة إلى 45% عند العمل في برنامج آخر.</div></div>
+        <div class="feature-box"><div class="feature-title">⚡ كاش محلي سريع وقاموس بدون إنترنت</div><div class="feature-desc">يعرض ترجماتك المتكررة فوراً دون انتظار، مع قاموس إنجليزي ↔ عربي مدمج يعمل تلقائياً عند انقطاع الإنترنت.</div></div>
+      </div>
     </section>
 
     <section class="card">
-      <h2 id="notesTitle"></h2>
-      <div id="notesBox" class="notes-list"></div>
+      <h2 id="notesTitle">ما الجديد في الإصدار v1.9.5</h2>
+      <div id="notesBox" class="notes-list">• واجهة كاملة بـ 30 لغة مع دعم تلقائي لاتجاه اليمين لليسار (RTL) للعربية والفارسية والعبرية.
+• تنسيق الأسطر الذكي التلقائي للـ PDF والشعر والحوار والأكواد.
+• الشفافية الذكية عند التثبيت (📌)، مثال استخدام للكلمة (💬)، وتصدير/استيراد الإعدادات (📤/📥).</div>
     </section>
 
     <footer>
@@ -427,164 +448,258 @@
   </div>
 
   <script>
-    const DEMO_MEDIA_URL = "demo.mp4";
-    const VIRUSTOTAL_URL = "";
+    (function () {
+      const VIRUSTOTAL_URL = "";
+      const ALLOWED_DL_PREFIX = "https://github.com/TSMcorp/rudy/";
+      const ALLOWED_VT_PREFIX = "https://www.virustotal.com/";
 
-    const ALLOWED_DL_PREFIX = "https://github.com/TSMcorp/rudy/";
-    const ALLOWED_VT_PREFIX = "https://www.virustotal.com/";
+      let currentVersion = "1.9.5";
+      let currentDownloadUrl = "https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe";
+      let currentVtUrl = VIRUSTOTAL_URL;
+      let remoteNotes = "";
 
-    let currentVersion = "1.9.5";
-    let currentDownloadUrl = "https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe";
-    let currentVtUrl = VIRUSTOTAL_URL;
-    let remoteNotes = "";
+      const COPY = {
+        en: {
+          dir: "ltr",
+          toggleLabel: "العربية",
+          pageTitle: "rudy — Instant Desktop Translator for Windows",
+          badge: function (v) { return "v" + v + " • Windows 10 / 11 (64-bit) • 30 Languages"; },
+          heroTitle: "Highlight. Press F2. Understand Instantly.",
+          heroSubtitle: "A fast, private Windows tray translator powered by Gemini. Translates PDFs, browsers, chats, and apps without losing your clipboard — with Explain Mode and a full 30-language interface.",
+          dlBtn: function (v) { return "⬇ Download rudy for Windows (v" + v + ")"; },
+          vtBtn: "🛡️ VirusTotal Scan Report",
+          heroMeta: "100% Free • Privacy-First (BYOK) • Encrypted locally via Windows DPAPI",
+          trustTitle: "First time installing? Edge & Windows SmartScreen notice",
+          trustIntro: "Because rudy is an independent freeware app without a paid Microsoft code-signing certificate yet, Edge or Windows may ask you to confirm the download:",
+          edgeTitle: "1. If Microsoft Edge blocks the download",
+          edgeSteps: [
+            'Hover over <strong>rudy-setup.exe</strong> in Edge downloads and click <span class="kbd">•••</span>.',
+            'Click <strong>Keep</strong>.',
+            'Click <strong>Show more</strong> → <strong>Keep anyway</strong>.'
+          ],
+          smartTitle: "2. If Windows shows a blue SmartScreen popup",
+          smartSteps: [
+            'Click <strong>More info</strong> under the message.',
+            'Click <strong>Run anyway</strong> to start the installer.'
+          ],
+          setupTitle: "Setup & Activation in 1 Minute",
+          steps: [
+            'Download and install <strong>rudy-setup.exe</strong> using the button above.',
+            'Get a free Gemini API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.',
+            'Right-click the <strong>rudy</strong> icon in your system tray (next to the clock) → <strong>⚙ Settings</strong> → <strong>🔑 Activation</strong> and paste your key.',
+            'Highlight any text anywhere and press <span class="kbd">F2</span> (or your custom shortcut) to translate instantly.'
+          ],
+          featuresTitle: "Why People Use rudy Daily",
+          features: [
+            {
+              title: "🌍 Full 30-Language UI + Auto RTL",
+              desc: "Menus, settings, and dialogs switch automatically into your preferred language across 30 languages, including full RTL support for Arabic, Persian, and Hebrew."
+            },
+            {
+              title: "📄 Smart PDF, Poetry & Chat Formatter",
+              desc: "Auto-detects PDF column wraps, poetry, dialogues, and code — plus strips WhatsApp, Telegram, and Discord timestamps automatically."
+            },
+            {
+              title: "💡 Explain Mode & 💬 Usage Examples",
+              desc: "Understand idioms, slang, and technical terms in 2–3 clear lines, or fetch a real-world example sentence for any single word."
+            },
+            {
+              title: "🔒 Privacy-First & Clipboard Safe",
+              desc: "Saves and restores images, Excel cells, and files in your clipboard. Ignores passwords, OTPs, API keys, and cards automatically."
+            },
+            {
+              title: "🎨 5 Themes & Smart Pin Auto-Dim",
+              desc: "Dark, Light, System, Starry Night, and Warm Sepia themes, 5 balanced window sizes, and pinned popups that dim to 45% when inactive."
+            },
+            {
+              title: "⚡ Local Cache & Offline Dictionary",
+              desc: "Instant zero-latency recall for your recent translations plus a built-in English–Arabic offline dictionary when you lose internet."
+            }
+          ],
+          notesTitle: function (v) { return "What's New in v" + v; },
+          defaultNotesList: [
+            "• Full 30-language UI localization with automatic RTL layout for Arabic, Persian, and Hebrew.",
+            "• Smart automatic line formatting for PDFs, poetry, dialogues, and code.",
+            "• Auto-dim when pinned (📌), 1-line word usage examples (💬), and safe settings export/import (📤/📥)."
+          ]
+        },
+        ar: {
+          dir: "rtl",
+          toggleLabel: "English",
+          pageTitle: "rudy — مترجم ويندوز الفوري",
+          badge: function (v) { return "الإصدار v" + v + " • Windows 10 / 11 (64-bit) • يدعم 30 لغة"; },
+          heroTitle: "ظلّل النص. اضغط F2. افهم فوراً.",
+          heroSubtitle: "مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.",
+          dlBtn: function (v) { return "⬇ تحميل rudy لنظام ويندوز (v" + v + ")"; },
+          vtBtn: "🛡️ تقرير فحص VirusTotal",
+          heroMeta: "مجاني 100% • خصوصية عالية (مفتاح API خاص بك) • مشفّر محلياً بحماية ويندوز DPAPI",
+          trustTitle: "تنبيه سريع قبل التحميل (Microsoft Edge وويندوز SmartScreen)",
+          trustIntro: "لأن rudy تطبيق مستقل ومجاني لا يحمل شهادة توقيع مدفوعة من مايكروسوفت بعد، قد يطلب منك متصفح Edge أو ويندوز تأكيد التحميل والتشغيل:",
+          edgeTitle: "1. إذا أظهر متصفح Edge أن الملف «غير موثوق»",
+          edgeSteps: [
+            'مرّر الفأرة على ملف <strong>rudy-setup.exe</strong> في قائمة التنزيلات واضغط <span class="kbd">•••</span>.',
+            'اختر <strong>الاحتفاظ (Keep)</strong>.',
+            'اضغط <strong>إظهار المزيد (Show more)</strong> ثم <strong>الاحتفاظ على أي حال (Keep anyway)</strong>.'
+          ],
+          smartTitle: "2. عند فتح المثبّت (شاشة ويندوز الزرقاء)",
+          smartSteps: [
+            'اضغط <strong>معلومات إضافية (More info)</strong> أسفل الرسالة.',
+            'اضغط <strong>التشغيل على أي حال (Run anyway)</strong> لبدء التثبيت.'
+          ],
+          setupTitle: "التثبيت والتفعيل في دقيقة واحدة",
+          steps: [
+            'حمّل ملف <strong>rudy-setup.exe</strong> من الزر بالأعلى وثبّته على جهازك.',
+            'احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.',
+            'اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصق المفتاح.',
+            'ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> (أو اختصارك المفضل) للترجمة الفورية.'
+          ],
+          featuresTitle: "أبرز المميزات في rudy",
+          features: [
+            {
+              title: "🌍 واجهة كاملة بـ 30 لغة + دعم RTL",
+              desc: "تتحول القوائم والإعدادات والتنبيهات تلقائياً للغتك المفضلة من بين 30 لغة، مع دعم كامل للاتجاه من اليمين لليسار للعربية والفارسية والعبرية."
+            },
+            {
+              title: "📄 تنسيق ذكي للـ PDF والشعر والمحادثات",
+              desc: "يدمج الأسطر المقطوعة في كتب ومقالات PDF ويميّز الشعر والحوار والأكواد، ويزيل تواريخ وأسماء مرسلي واتساب وتلقرام وديسكورد تلقائياً."
+            },
+            {
+              title: "💡 وضع «اشرح لي» و💬 أمثلة الاستخدام",
+              desc: "يشرح المصطلحات والأمثال والمعاني الخفية بوضوح في سطرين، مع زر لجلب جملة مثال واقعية لأي كلمة مفردة."
+            },
+            {
+              title: "🔒 خصوصية وحفظ كامل للحافظة",
+              desc: "يحفظ ويعيد الصور وخلايا Excel والملفات في حافظتك دون مسحها، ويتجاهل كلمات المرور ورموز التحقق والبطاقات تلقائياً."
+            },
+            {
+              title: "🎨 5 ثيمات وشفافية ذكية عند التثبيت",
+              desc: "ليلي، فاتح، النظام، سماء النجوم، وورقي دافئ مع 5 مقاسات، وتخفيف تلقائي لشفافية النافذة المثبّتة إلى 45% عند العمل في برنامج آخر."
+            },
+            {
+              title: "⚡ كاش محلي سريع وقاموس بدون إنترنت",
+              desc: "يعرض ترجماتك المتكررة فوراً دون انتظار، مع قاموس إنجليزي ↔ عربي مدمج يعمل تلقائياً عند انقطاع الإنترنت."
+            }
+          ],
+          notesTitle: function (v) { return "ما الجديد في الإصدار v" + v; },
+          defaultNotesList: [
+            "• واجهة كاملة بـ 30 لغة مع دعم تلقائي لاتجاه اليمين لليسار (RTL) للعربية والفارسية والعبرية.",
+            "• تنسيق الأسطر الذكي التلقائي للـ PDF والشعر والحوار والأكواد.",
+            "• الشفافية الذكية عند التثبيت (📌)، مثال استخدام للكلمة (💬)، وتصدير/استيراد الإعدادات (📤/📥)."
+          ]
+        }
+      };
 
-    const COPY = {
-      en: {
-        dir: "ltr",
-        toggleLabel: "العربية",
-        pageTitle: "rudy — Instant Desktop Translator for Windows",
-        badge: (v) => `v${v} • Windows 10 / 11 (64-bit) • 30 Languages`,
-        heroTitle: "Highlight. Press F2. Understand Instantly.",
-        heroSubtitle: "A fast, private Windows tray translator powered by Gemini. Translates PDFs, browsers, chats, and apps without losing your clipboard — with Explain Mode and a full 30-language interface.",
-        dlBtn: (v) => `⬇ Download rudy for Windows (v${v})`,
-        vtBtn: "🛡️ VirusTotal Scan Report",
-        heroMeta: "100% Free • Privacy-First (BYOK) • Encrypted locally via Windows DPAPI",
-        trustTitle: "First time installing? Edge & Windows SmartScreen notice",
-        trustIntro: "Because rudy is an independent freeware app without a paid Microsoft code-signing certificate yet, Edge or Windows may ask you to confirm the download:",
-        edgeTitle: "1. If Microsoft Edge blocks the download",
-        edgeSteps: [
-          'Hover over <strong>rudy-setup.exe</strong> in Edge downloads and click <span class="kbd">•••</span>.',
-          'Click <strong>Keep</strong>.',
-          'Click <strong>Show more</strong> → <strong>Keep anyway</strong>.'
-        ],
-        smartTitle: "2. If Windows shows a blue SmartScreen popup",
-        smartSteps: [
-          'Click <strong>More info</strong> under the message.',
-          'Click <strong>Run anyway</strong> to start the installer.'
-        ],
-        setupTitle: "Setup & Activation in 1 Minute",
-        steps: [
-          'Download and install <strong>rudy-setup.exe</strong> using the button above.',
-          'Get a free Gemini API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.',
-          'Right-click the <strong>rudy</strong> icon in your system tray (next to the clock) → <strong>⚙ Settings</strong> → <strong>🔑 Activation</strong> and paste your key.',
-          'Highlight any text anywhere and press <span class="kbd">F2</span> (or your custom shortcut) to translate instantly.'
-        ],
-        featuresTitle: "Why People Use rudy Daily",
-        features: [
-          {
-            title: "🌍 Full 30-Language UI + Auto RTL",
-            desc: "Menus, settings, and dialogs switch automatically into your preferred language across 30 languages, including full RTL support for Arabic, Persian, and Hebrew."
-          },
-          {
-            title: "📄 Smart PDF, Poetry & Chat Formatter",
-            desc: "Auto-detects PDF column wraps, poetry, dialogues, and code — plus strips WhatsApp, Telegram, and Discord timestamps automatically."
-          },
-          {
-            title: "💡 Explain Mode & 💬 Usage Examples",
-            desc: "Understand idioms, slang, and technical terms in 2–3 clear lines, or fetch a real-world example sentence for any single word."
-          },
-          {
-            title: "🔒 Privacy-First & Clipboard Safe",
-            desc: "Saves and restores images, Excel cells, and files in your clipboard. Ignores passwords, OTPs, API keys, and cards automatically."
-          },
-          {
-            title: "🎨 5 Themes & Smart Pin Auto-Dim",
-            desc: "Dark, Light, System, Starry Night, and Warm Sepia themes, 5 balanced window sizes, and pinned popups that dim to 45% when inactive."
-          },
-          {
-            title: "⚡ Local Cache & Offline Dictionary",
-            desc: "Instant zero-latency recall for your recent translations plus a built-in English–Arabic offline dictionary when you lose internet."
-          }
-        ],
-        notesTitle: (v) => `What's New in v${v}`,
-        defaultNotes: "• Full 30-language UI localization with automatic RTL layout for Arabic, Persian, and Hebrew.\n• Smart automatic line formatting for PDFs, poetry, dialogues, and code.\n• Auto-dim when pinned (📌), 1-line word usage examples (💬), and safe settings export/import (📤/📥)."
-      },
-      ar: {
-        dir: "rtl",
-        toggleLabel: "English",
-        pageTitle: "rudy — مترجم ويندوز الفوري",
-        badge: (v) => `الإصدار v${v} • Windows 10 / 11 (64-bit) • يدعم 30 لغة`,
-        heroTitle: "ظلّل النص. اضغط F2. افهم فوراً.",
-        heroSubtitle: "مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.",
-        dlBtn: (v) => `⬇ تحميل rudy لنظام ويندوز (v${v})`,
-        vtBtn: "🛡️ تقرير فحص VirusTotal",
-        heroMeta: "مجاني 100% • خصوصية عالية (مفتاح API خاص بك) • مشفّر محلياً بحماية ويندوز DPAPI",
-        trustTitle: "تنبيه سريع قبل التحميل (Microsoft Edge وويندوز SmartScreen)",
-        trustIntro: "لأن rudy تطبيق مستقل ومجاني لا يحمل شهادة توقيع مدفوعة من مايكروسوفت بعد، قد يطلب منك متصفح Edge أو ويندوز تأكيد التحميل والتشغيل:",
-        edgeTitle: "1. إذا أظهر متصفح Edge أن الملف «غير موثوق»",
-        edgeSteps: [
-          'مرّر الفأرة على ملف <strong>rudy-setup.exe</strong> في قائمة التنزيلات واضغط <span class="kbd">•••</span>.',
-          'اختر <strong>الاحتفاظ (Keep)</strong>.',
-          'اضغط <strong>إظهار المزيد (Show more)</strong> ثم <strong>الاحتفاظ على أي حال (Keep anyway)</strong>.'
-        ],
-        smartTitle: "2. عند فتح المثبّت (شاشة ويندوز الزرقاء)",
-        smartSteps: [
-          'اضغط <strong>معلومات إضافية (More info)</strong> أسفل الرسالة.',
-          'اضغط <strong>التشغيل على أي حال (Run anyway)</strong> لبدء التثبيت.'
-        ],
-        setupTitle: "التثبيت والتفعيل في دقيقة واحدة",
-        steps: [
-          'حمّل ملف <strong>rudy-setup.exe</strong> من الزر بالأعلى وثبّته على جهازك.',
-          'احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.',
-          'اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصق المفتاح.',
-          'ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> (أو اختصارك المفضل) للترجمة الفورية.'
-        ],
-        featuresTitle: "أبرز المميزات في rudy",
-        features: [
-          {
-            title: "🌍 واجهة كاملة بـ 30 لغة + دعم RTL",
-            desc: "تتحول القوائم والإعدادات والتنبيهات تلقائياً للغتك المفضلة من بين 30 لغة، مع دعم كامل للاتجاه من اليمين لليسار للعربية والفارسية والعبرية."
-          },
-          {
-            title: "📄 تنسيق ذكي للـ PDF والشعر والمحادثات",
-            desc: "يدمج الأسطر المقطوعة في كتب ومقالات PDF ويميّز الشعر والحوار والأكواد، ويزيل تواريخ وأسماء مرسلي واتساب وتلقرام وديسكورد تلقائياً."
-          },
-          {
-            title: "💡 وضع «اشرح لي» و💬 أمثلة الاستخدام",
-            desc: "يشرح المصطلحات والأمثال والمعاني الخفية بوضوح في سطرين، مع زر لجلب جملة مثال واقعية لأي كلمة مفردة."
-          },
-          {
-            title: "🔒 خصوصية وحفظ كامل للحافظة",
-            desc: "يحفظ ويعيد الصور وخلايا Excel والملفات في حافظتك دون مسحها، ويتجاهل كلمات المرور ورموز التحقق والبطاقات تلقائياً."
-          },
-          {
-            title: "🎨 5 ثيمات وشفافية ذكية عند التثبيت",
-            desc: "ليلي، فاتح، النظام، سماء النجوم، وورقي دافئ مع 5 مقاسات، وتخفيف تلقائي لشفافية النافذة المثبّتة إلى 45% عند العمل في برنامج آخر."
-          },
-          {
-            title: "⚡ كاش محلي سريع وقاموس بدون إنترنت",
-            desc: "يعرض ترجماتك المتكررة فوراً دون انتظار، مع قاموس إنجليزي ↔ عربي مدمج يعمل تلقائياً عند انقطاع الإنترنت."
-          }
-        ],
-        notesTitle: (v) => `ما الجديد في الإصدار v${v}`,
-        defaultNotes: "• واجهة كاملة بـ 30 لغة مع دعم تلقائي لاتجاه اليمين لليسار (RTL) للعربية والفارسية والعبرية.\n• تنسيق الأسطر الذكي التلقائي للـ PDF والشعر والحوار والأكواد.\n• الشفافية الذكية عند التثبيت (📌)، مثال استخدام للكلمة (💬)، وتصدير/استيراد الإعدادات (📤/📥)."
+      function safeGetLang() {
+        try {
+          var saved = window.localStorage.getItem("rudy_lang");
+          if (saved === "ar" || saved === "en") return saved;
+        } catch (e) {}
+        var navLang = String(navigator.language || navigator.userLanguage || "ar").toLowerCase();
+        return navLang.indexOf("ar") === 0 ? "ar" : "en";
       }
-    };
 
-    function detectInitialLang() {
-      const saved = localStorage.getItem("rudy_lang");
-      if (saved === "ar" || saved === "en") return saved;
-      const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
-      return browserLang.startsWith("ar") ? "ar" : "en";
-    }
-
-    let currentLang = detectInitialLang();
-
-    function renderDemoMedia() {
-      const wrap = document.getElementById("demoWrap");
-      const src = (DEMO_MEDIA_URL || "").trim();
-      if (!src) {
-        wrap.classList.remove("visible");
-        wrap.innerHTML = "";
-        return;
+      function safeSetLang(val) {
+        try {
+          window.localStorage.setItem("rudy_lang", val);
+        } catch (e) {}
       }
-      wrap.innerHTML = "";
-      if (src.toLowerCase().endsWith(".mp4") || src.toLowerCase().endsWith(".webm")) {
-        const video = document.createElement("video");
-        video.src = src;
-        video.autoplay = true;
-        video.loop = true;
-        video.muted = true;
-        video.playsInline = true;
-        video.controls = true;
-        video.addEventListener("loadeddata", () => wrap.classList.add("
+
+      var currentLang = safeGetLang();
+
+      function setText(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setHtml(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = val;
+      }
+
+      function render() {
+        var t = COPY[currentLang] || COPY.ar;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+        document.title = t.pageTitle;
+
+        setText("langToggle", t.toggleLabel);
+        setText("versionBadge", t.badge(currentVersion));
+        setText("heroTitle", t.heroTitle);
+        setText("heroSubtitle", t.heroSubtitle);
+
+        var dlBtn = document.getElementById("downloadBtn");
+        if (dlBtn) {
+          dlBtn.textContent = t.dlBtn(currentVersion);
+          dlBtn.href = currentDownloadUrl;
+        }
+
+        var vtBtn = document.getElementById("vtBtn");
+        if (vtBtn) {
+          if (currentVtUrl && currentVtUrl.indexOf(ALLOWED_VT_PREFIX) === 0) {
+            vtBtn.textContent = t.vtBtn;
+            vtBtn.href = currentVtUrl;
+            vtBtn.classList.remove("hidden");
+          } else {
+            vtBtn.classList.add("hidden");
+          }
+        }
+
+        setText("heroMeta", t.heroMeta);
+        setText("trustTitle", t.trustTitle);
+        setText("trustIntro", t.trustIntro);
+        setText("edgeTitle", t.edgeTitle);
+        setHtml("edgeSteps", t.edgeSteps.map(function (s) { return "<li>" + s + "</li>"; }).join(""));
+        setText("smartTitle", t.smartTitle);
+        setHtml("smartSteps", t.smartSteps.map(function (s) { return "<li>" + s + "</li>"; }).join(""));
+
+        setText("setupTitle", t.setupTitle);
+        setHtml("setupSteps", t.steps.map(function (s) { return "<li>" + s + "</li>"; }).join(""));
+
+        setText("featuresTitle", t.featuresTitle);
+        setHtml("featuresGrid", t.features.map(function (f) {
+          return '<div class="feature-box"><div class="feature-title">' + f.title + '</div><div class="feature-desc">' + f.desc + '</div></div>';
+        }).join(""));
+
+        setText("notesTitle", t.notesTitle(currentVersion));
+        setText("notesBox", (currentLang === "ar" && remoteNotes) ? remoteNotes : t.defaultNotesList.join(String.fromCharCode(10)));
+      }
+
+      var toggleBtn = document.getElementById("langToggle");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          currentLang = currentLang === "ar" ? "en" : "ar";
+          safeSetLang(currentLang);
+          render();
+        });
+      }
+
+      function syncLatestVersion() {
+        try {
+          fetch("./version.json?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (!data) return;
+              if (typeof data.version === "string" && data.version.trim()) {
+                currentVersion = data.version.trim();
+              }
+              if (typeof data.download_url === "string" && data.download_url.indexOf(ALLOWED_DL_PREFIX) === 0) {
+                currentDownloadUrl = data.download_url.trim();
+              }
+              if (!currentVtUrl && typeof data.virustotal_url === "string" && data.virustotal_url.indexOf(ALLOWED_VT_PREFIX) === 0) {
+                currentVtUrl = data.virustotal_url.trim();
+              }
+              if (typeof data.release_notes === "string" && data.release_notes.trim()) {
+                remoteNotes = data.release_notes.trim();
+              }
+              render();
+            })
+            .catch(function () {});
+        } catch (e) {}
+      }
+
+      render();
+      syncLatestVersion();
+    })();
+  </script>
+</body>
+</html>
