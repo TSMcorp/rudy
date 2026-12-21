@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>rudy — Instant Desktop Translator for Windows</title>
+  <link rel="icon" type="image/jpeg" href="icon.jpeg" />
   <meta name="description" content="Free lightweight Windows translator powered by Gemini. Highlight text anywhere and press F2 for instant translation, smart PDF formatting, Explain Mode, and 30-language UI." />
   <meta property="og:title" content="rudy — Instant Desktop Translator" />
   <meta property="og:description" content="Highlight text anywhere in Windows (PDF, browser, apps) and press F2 for instant translation & Explain Mode. Free, private, 30 languages." />
@@ -26,7 +27,6 @@
       --green-bg: rgba(22, 163, 74, 0.14);
       --green-border: rgba(34, 197, 94, 0.42);
       --green-text: #86efac;
-      --warn-bg: rgba(217, 119, 6, 0.11);
       --warn-border: rgba(245, 158, 11, 0.36);
       --warn-text: #fde68a;
     }
@@ -65,23 +65,19 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 19px;
       letter-spacing: -0.2px;
       color: var(--text);
     }
 
-    .brand-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+      display: block;
     }
 
     .lang-btn {
@@ -200,7 +196,8 @@
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #0a0c12;
+      background: #090b11;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       display: none;
     }
 
@@ -208,7 +205,7 @@
     .demo-wrap img, .demo-wrap video {
       width: 100%;
       display: block;
-      max-height: 420px;
+      max-height: 440px;
       object-fit: contain;
     }
 
@@ -282,12 +279,6 @@
       font-size: 12px;
       font-weight: 700;
       font-family: Consolas, 'Segoe UI', monospace;
-    }
-
-    .trust-tip {
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
     }
 
     h2 {
@@ -371,7 +362,7 @@
   <div class="wrap">
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-dot">R</span>
+        <img src="icon.jpeg" alt="rudy" class="brand-icon" onerror="this.style.display='none'" />
         <span>rudy</span>
       </div>
       <button id="langToggle" class="lang-btn" type="button">العربية</button>
@@ -411,8 +402,6 @@
           <ol id="smartSteps" class="trust-steps"></ol>
         </div>
       </div>
-
-      <p id="trustTip" class="trust-tip"></p>
     </section>
 
     <section class="card">
@@ -438,11 +427,8 @@
   </div>
 
   <script>
-    // =========================================================================
-    // إعدادات سريعة: الصق رابط تقرير فحص VirusTotal هنا (أو أضف "virustotal_url" في version.json)
-    // =========================================================================
-    const VIRUSTOTAL_URL = ""; // مثال: "https://www.virustotal.com/gui/file/PUT_HASH_HERE"
-    const DEMO_MEDIA_URL = ""; // اختياري: ضع "demo.gif" أو "demo.mp4" بعد رفعه للمستودع
+    const DEMO_MEDIA_URL = "demo.mp4";
+    const VIRUSTOTAL_URL = "";
 
     const ALLOWED_DL_PREFIX = "https://github.com/TSMcorp/rudy/";
     const ALLOWED_VT_PREFIX = "https://www.virustotal.com/";
@@ -476,7 +462,6 @@
           'Click <strong>More info</strong> under the message.',
           'Click <strong>Run anyway</strong> to start the installer.'
         ],
-        trustTip: "Tip: If you opened this link from WhatsApp, you can also open it in Chrome or check the VirusTotal scan report above.",
         setupTitle: "Setup & Activation in 1 Minute",
         steps: [
           'Download and install <strong>rudy-setup.exe</strong> using the button above.',
@@ -537,7 +522,6 @@
           'اضغط <strong>معلومات إضافية (More info)</strong> أسفل الرسالة.',
           'اضغط <strong>التشغيل على أي حال (Run anyway)</strong> لبدء التثبيت.'
         ],
-        trustTip: "تلميح: إذا فتحت الرابط من واتساب على الكمبيوتر، يمكنك متابعة الخطوتين أعلاه في Edge أو فتح الرابط في Chrome، كما يمكنك مراجعة تقرير VirusTotal للتحقق من سلامة الملف.",
         setupTitle: "التثبيت والتفعيل في دقيقة واحدة",
         steps: [
           'حمّل ملف <strong>rudy-setup.exe</strong> من الزر بالأعلى وثبّته على جهازك.',
@@ -594,90 +578,13 @@
         wrap.innerHTML = "";
         return;
       }
-      wrap.classList.add("visible");
+      wrap.innerHTML = "";
       if (src.toLowerCase().endsWith(".mp4") || src.toLowerCase().endsWith(".webm")) {
-        wrap.innerHTML = `<video src="${src}" autoplay loop muted playsinline></video>`;
-      } else {
-        wrap.innerHTML = `<img src="${src}" alt="rudy demo preview" loading="lazy" />`;
-      }
-    }
-
-    function render() {
-      const t = COPY[currentLang];
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = t.dir;
-      document.title = t.pageTitle;
-
-      document.getElementById("langToggle").textContent = t.toggleLabel;
-      document.getElementById("versionBadge").textContent = t.badge(currentVersion);
-      document.getElementById("heroTitle").textContent = t.heroTitle;
-      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-
-      const dlBtn = document.getElementById("downloadBtn");
-      dlBtn.textContent = t.dlBtn(currentVersion);
-      dlBtn.href = currentDownloadUrl;
-
-      const vtBtn = document.getElementById("vtBtn");
-      if (currentVtUrl && currentVtUrl.startsWith(ALLOWED_VT_PREFIX)) {
-        vtBtn.textContent = t.vtBtn;
-        vtBtn.href = currentVtUrl;
-        vtBtn.classList.remove("hidden");
-      } else {
-        vtBtn.classList.add("hidden");
-      }
-
-      document.getElementById("heroMeta").textContent = t.heroMeta;
-
-      document.getElementById("trustTitle").textContent = t.trustTitle;
-      document.getElementById("trustIntro").textContent = t.trustIntro;
-      document.getElementById("edgeTitle").textContent = t.edgeTitle;
-      document.getElementById("edgeSteps").innerHTML = t.edgeSteps.map((s) => `<li>${s}</li>`).join("");
-      document.getElementById("smartTitle").textContent = t.smartTitle;
-      document.getElementById("smartSteps").innerHTML = t.smartSteps.map((s) => `<li>${s}</li>`).join("");
-      document.getElementById("trustTip").textContent = t.trustTip;
-
-      document.getElementById("setupTitle").textContent = t.setupTitle;
-      document.getElementById("setupSteps").innerHTML = t.steps.map((s) => `<li>${s}</li>`).join("");
-
-      document.getElementById("featuresTitle").textContent = t.featuresTitle;
-      document.getElementById("featuresGrid").innerHTML = t.features
-        .map((f) => `<div class="feature-box"><div class="feature-title">${f.title}</div><div class="feature-desc">${f.desc}</div></div>`)
-        .join("");
-
-      document.getElementById("notesTitle").textContent = t.notesTitle(currentVersion);
-      document.getElementById("notesBox").textContent = (currentLang === "ar" && remoteNotes) ? remoteNotes : t.defaultNotes;
-    }
-
-    document.getElementById("langToggle").addEventListener("click", () => {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      localStorage.setItem("rudy_lang", currentLang);
-      render();
-    });
-
-    async function syncLatestVersion() {
-      try {
-        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && typeof data.version === "string" && data.version.trim()) {
-          currentVersion = data.version.trim();
-        }
-        if (data && typeof data.download_url === "string" && data.download_url.startsWith(ALLOWED_DL_PREFIX)) {
-          currentDownloadUrl = data.download_url.trim();
-        }
-        if (!currentVtUrl && data && typeof data.virustotal_url === "string" && data.virustotal_url.startsWith(ALLOWED_VT_PREFIX)) {
-          currentVtUrl = data.virustotal_url.trim();
-        }
-        if (data && typeof data.release_notes === "string" && data.release_notes.trim()) {
-          remoteNotes = data.release_notes.trim();
-        }
-        render();
-      } catch (_) {}
-    }
-
-    renderDemoMedia();
-    render();
-    syncLatestVersion();
-  </script>
-</body>
-</html>
+        const video = document.createElement("video");
+        video.src = src;
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.controls = true;
+        video.addEventListener("loadeddata", () => wrap.classList.add("
