@@ -1,6 +1,6 @@
 {
-  "version": "1.9.6",
-  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.9.6/rudy-setup.exe",
+  "version": "1.9.7",
+  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.9.7/rudy-setup.exe",
   "show_notes": true,
-  "release_notes": "What's New in rudy v1.9.6:\n• Faster responses with smart 404 model caching.\n• Recent translation history navigation (◀ / ▶ & Alt+Left/Right) without extra API calls.\n• 1-Click Troubleshooter (🩺) in Settings to diagnose key, network, hotkey & clipboard.\n• Optional Mouse Side Button / Middle Click trigger for one-handed reading.\n• Save translations & explanations as high-res shareable PNG cards (🖼).\n• Multi-language installer (30 languages) & stability/settings-import fixes.\n\nما الجديد في rudy v1.9.6:\n• استجابة أسرع بفضل الكاش الذكي للموديلات غير المتاحة (404).\n• التنقل في سجل الترجمات الأخيرة (◀ / ▶ أو Alt+Left/Right) بدون استهلاك API.\n• فاحص المشاكل بضغطة زر (🩺) في الإعدادات لتشخيص المفتاح والاتصال والاختصار والحافظة.\n• الترجمة بزر الفأرة الجانبي أو العجلة للقراءة بيد واحدة.\n• حفظ الترجمة أو شرح 💡 كبطاقة صورة أنيقة (🖼 PNG) بنفس ثيم التطبيق.\n• مثبّت متعدد اللغات (30 لغة) وإصلاحات مهمة للاستقرار واستيراد الإعدادات."
+  "release_notes": "✨ الجديد في rudy v1.9.7:\n• 🎁 تجربة مجانية فورية: 25 ترجمة مجانية فور التثبيت بدون الحاجة لمفتاح API، مع إمكانية إضافة مفتاحك المجاني في أي وقت لاستخدام يومي أكبر.\n• 🗑 زر «مسح الكاش» في الإعدادات لحذف الترجمات المحفوظة بضغطة زر.\n• 🔒 حماية أفضل للحافظة وخصوصيتك، مع تحسينات في الاختصارات وحفظ بطاقات المشاركة الطويلة.\n\n---\n✨ What's New in rudy v1.9.7:\n• 🎁 Instant Free Trial: 25 free translations right after install — no API key needed upfront (add your own free key anytime for a larger daily quota).\n• 🗑 New 'Clear Cache' button in Settings to clear saved translations in one click.\n• 🔒 Safer clipboard handling and stronger privacy, plus smoother shortcuts and long shareable cards."
 }
