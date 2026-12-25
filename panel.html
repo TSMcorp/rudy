@@ -1,747 +1,500 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rudy — لوحة المتابعة والتحليلات</title>
-  <link rel="icon" type="image/jpeg" href="icon.jpeg" />
-  <style>
-    :root {
-      --bg: #0c0f16;
-      --panel: #141824;
-      --card: #10141f;
-      --border: #252c3f;
-      --text: #f4f4f6;
-      --muted: #9aa3b8;
-      --hint: #6b7489;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --blue: #60a5fa;
-      --purple: #a78bfa;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة متابعة rudy</title>
+<style>
+  :root {
+    --bg: #0b1120; --surface: #131c31; --surface-2: #1b2742; --border: #263554;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
+    --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .login-card {
+    max-width: 400px; margin: 10vh auto; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .login-card h1 { font-size: 22px; margin-bottom: 8px; }
+  .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  input, select {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 14px; font-size: 14px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  button {
+    cursor: pointer; border: none; border-radius: 10px; padding: 10px 16px; font-size: 14px; font-weight: 600;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1120; }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .btn-ok { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .err { color: #fca5a5; font-size: 13px; margin-top: 12px; min-height: 18px; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { font-size: 20px; }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .muted { color: var(--muted); font-size: 12px; }
 
-    body {
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
-      padding: 20px 14px 40px;
-      display: flex;
-      justify-content: center;
-    }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  }
+  .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 
-    .wrap {
-      width: 100%;
-      max-width: 880px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  }
+  .card .label { color: var(--muted); font-size: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .card .val { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .val.green { color: var(--green); }
+  .val.accent { color: var(--accent); }
+  .val.red { color: var(--red); }
+  .val.amber { color: var(--amber); }
 
-    .panel-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
+  .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .section-head h2 { font-size: 16px; }
+  .period-bar { display: flex; gap: 6px; }
+  .period-btn { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; }
+  .period-btn.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
 
-    .hdr {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+  .bar-list { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar-track { height: 8px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .bar-fill.err-fill { background: linear-gradient(90deg, #f97316, var(--red)); }
 
-    .hdr-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .table-wrap { overflow-x: auto; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge-ok { background: rgba(34,197,94,0.16); color: #86efac; }
+  .badge-off { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .badge-exp { background: rgba(245,158,11,0.16); color: #fcd34d; }
+  .code-pill {
+    font-family: Consolas, monospace; background: var(--bg); border: 1px solid var(--border);
+    padding: 4px 8px; border-radius: 7px; font-size: 12px; direction: ltr; display: inline-block;
+  }
 
-    .hdr-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    h1 { font-size: 20px; font-weight: 800; }
-    .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-
-    .auth-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    input[type="password"], input[type="text"] {
-      flex: 1;
-      min-width: 200px;
-      background: var(--card);
-      border: 1px solid #303950;
-      color: #fff;
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus { border-color: #3b82f6; }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-sec {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sec:hover {
-      background: #1a2133;
-      border-color: #3b82f6;
-    }
-
-    .auth-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .remember-lbl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .msg {
-      min-height: 18px;
-      font-size: 12.5px;
-      color: #f87171;
-      margin-top: 8px;
-    }
-
-    .range-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .seg-group {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .seg-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      border-radius: 7px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .seg-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .seg-btn:hover:not(.active) {
-      color: #fff;
-      background: #1a2030;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-    }
-
-    .label {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .hint { font-size: 11px; color: var(--hint); }
-    .val { font-size: 28px; font-weight: 800; color: #fff; line-height: 1.2; }
-    .val-online { color: var(--green); }
-    .val-new { color: var(--blue); }
-    .val-err { color: var(--amber); }
-    .sub-metric { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bar-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-    }
-
-    .bar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .bar-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 7px;
-      background: #1b2234;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .code-pill {
-      display: inline-block;
-      background: #171d2e;
-      border: 1px solid #2c3650;
-      color: #93c5fd;
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-size: 11px;
-      font-family: Consolas, monospace;
-      font-weight: 600;
-    }
-
-    .ver-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    .ver-table th, .ver-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-
-    .ver-table th {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--card);
-    }
-
-    .ver-table tr:last-child td { border-bottom: none; }
-
-    .dot-online {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      margin-inline-end: 6px;
-    }
-
-    .empty-state {
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-      padding: 18px 10px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-    }
-
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--hint);
-      padding: 0 4px;
-    }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
-      .val { font-size: 24px; }
-    }
-  </style>
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .form-grid label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .created-box {
+    display: none; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.35);
+    border-radius: 10px; padding: 12px; margin-bottom: 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .hidden { display: none !important; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- شريط الدخول والتحديث -->
-    <section class="panel-box">
-      <div class="hdr">
-        <div class="hdr-title">
-          <img src="icon.jpeg" alt="rudy" class="hdr-icon" onerror="this.style.display='none'" />
-          <div>
-            <h1>لوحة متابعة rudy</h1>
-            <p class="sub">تحليلات مجهولة الهوية — بدون أي نصوص مترجمة أو مفاتيح API</p>
-          </div>
-        </div>
-        <button id="refreshBtn" class="btn btn-sec hidden" type="button" onclick="loadStats(true)">↻ تحديث الآن</button>
-      </div>
-
-      <div class="auth-row">
-        <input id="secretInput" type="password" placeholder="أدخل رمز لوحة المتابعة الخاص بك" autocomplete="off" />
-        <button id="loadBtn" class="btn" type="button" onclick="loadStats(true)">عرض الأرقام</button>
-      </div>
-
-      <div class="auth-meta">
-        <label class="remember-lbl">
-          <input id="rememberChk" type="checkbox" />
-          <span>تذكر الرمز على هذا الجهاز</span>
-        </label>
-        <span id="lastSync">آخر تحديث: لم يتم التحميل بعد</span>
-      </div>
-      <div id="msg" class="msg"></div>
-    </section>
-
-    <!-- محتوى الإحصائيات (يظهر بعد نجاح التحقق) -->
-    <div id="dashboardContent" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-
-      <!-- الملخص العام + فلتر الفترة الزمنية -->
-      <section class="panel-box">
-        <div class="range-bar">
-          <div class="section-title" style="margin-bottom:0;">
-            <span>📊 الملخص العام</span>
-          </div>
-          <div class="seg-group" id="rangeGroup">
-            <button type="button" class="seg-btn active" data-range="day">آخر 24 ساعة</button>
-            <button type="button" class="seg-btn" data-range="week">7 أيام</button>
-            <button type="button" class="seg-btn" data-range="month">30 يوماً</button>
-            <button type="button" class="seg-btn" data-range="all">الإجمالي</button>
-          </div>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <div class="label">إجمالي المستخدمين</div>
-            <div id="totalUsers" class="val">—</div>
-            <div class="sub-metric">كل الأجهزة المسجّلة</div>
-          </div>
-          <div class="card">
-            <div class="label">المستخدمون اليوم</div>
-            <div id="usersToday" class="val">—</div>
-            <div class="sub-metric">ترجموا اليوم فعلياً</div>
-          </div>
-          <div class="card">
-            <div class="label">المتصلون الآن <span class="hint">آخر 5 د</span></div>
-            <div id="onlineNow" class="val val-online">—</div>
-            <div class="sub-metric">نشاط ترجمة مباشر</div>
-          </div>
-          <div class="card">
-            <div class="label"><span id="transCardLbl">الترجمات (24 ساعة)</span></div>
-            <div id="transCount" class="val">—</div>
-            <div id="successRateMeta" class="sub-metric">نسبة النجاح: —</div>
-          </div>
-          <div class="card">
-            <div class="label"><span id="errCardLbl">الأخطاء (24 ساعة)</span></div>
-            <div id="errorsCount" class="val val-err">—</div>
-            <div id="errUsersMeta" class="sub-metric">مستخدمون واجهوا خطأ: —</div>
-          </div>
-          <div class="card">
-            <div class="label">مستخدمون جدد اليوم</div>
-            <div id="newUsersToday" class="val val-new">—</div>
-            <div class="sub-metric">أول تشغيل لهم اليوم</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- تفصيل الميزات + تفصيل الأخطاء -->
-      <div class="two-col">
-        <section class="panel-box">
-          <div class="section-title">
-            <span>✨ استخدام الميزات</span>
-            <span id="featuresRangeBadge" class="hint">آخر 24 ساعة</span>
-          </div>
-          <div id="featuresList" class="bar-list"></div>
-        </section>
-
-        <section class="panel-box">
-          <div class="section-title">
-            <span>⚠️ تفصيل الأخطاء (وعدد المتأثرين)</span>
-            <span id="errorsRangeBadge" class="hint">آخر 24 ساعة</span>
-          </div>
-          <div id="errorsList" class="bar-list"></div>
-        </section>
-      </div>
-
-      <!-- توزيع الإصدارات -->
-      <section class="panel-box">
-        <div class="section-title">
-          <span>🚀 توزيع المستخدمين حسب الإصدار</span>
-          <span id="versionsCountHint" class="hint"></span>
-        </div>
-        <div id="versionsWrap"></div>
-      </section>
-
-      <div class="meta-bar">
-        <span id="totalTransMeta">إجمالي الترجمات منذ الإطلاق: —</span>
-        <span>التحديث التلقائي: كل 30 ثانية</span>
-      </div>
-    </div>
+<div class="wrap">
+  <div id="loginBox" class="login-card">
+    <h1>لوحة متابعة rudy</h1>
+    <p>أدخل الرمز السري للمطوّر لعرض الإحصائيات وإدارة تراخيص Pro</p>
+    <input id="secretInput" type="password" placeholder="الرمز السري" autocomplete="current-password" />
+    <button id="loginBtn" class="btn-primary" style="width:100%;margin-top:12px;">دخول</button>
+    <div id="loginErr" class="err"></div>
   </div>
 
-  <script>
-    const SUPABASE_URL = "https://emvtjidptzehqjdtngpy.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_7qT2Wi2nh50GZLo-YzJ1aw_vqt6gxLb";
-    const STORAGE_KEY = "rudy_panel_secret_v1";
+  <div id="dashBox" class="hidden">
+    <div class="topbar">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <h1>لوحة متابعة rudy</h1>
+        <span id="lastUpdated" class="muted"></span>
+      </div>
+      <div class="top-actions">
+        <button id="refreshBtn" class="btn-ghost btn-sm">↻ تحديث</button>
+        <button id="logoutBtn" class="btn-danger btn-sm">خروج</button>
+      </div>
+    </div>
 
-    let latestData = null;
-    let currentRange = "day";
-    let refreshTimer = null;
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">📊 نظرة عامة</button>
+      <button class="tab-btn" data-tab="breakdown">🔍 الأخطاء والميزات</button>
+      <button class="tab-btn" data-tab="versions">📦 الإصدارات</button>
+      <button class="tab-btn" data-tab="licenses">🔑 التراخيص (Pro)</button>
+    </div>
 
-    const RANGE_LABELS = {
-      day: "آخر 24 ساعة",
-      week: "آخر 7 أيام",
-      month: "آخر 30 يوماً",
-      all: "الإجمالي الكلي"
-    };
+    <div id="tab-overview" class="tab-panel active">
+      <div class="grid">
+        <div class="card"><div class="label">إجمالي الأجهزة</div><div id="vTotalUsers" class="val accent">0</div></div>
+        <div class="card"><div class="label">متصلون الآن (5 د)</div><div id="vOnlineNow" class="val green">0</div></div>
+        <div class="card"><div class="label">نشطون اليوم</div><div id="vUsersToday" class="val">0</div></div>
+        <div class="card"><div class="label">جدد اليوم</div><div id="vNewToday" class="val">0</div></div>
+        <div class="card"><div class="label">تراخيص Pro النشطة</div><div id="vActiveLic" class="val amber">0</div></div>
+        <div class="card"><div class="label">إجمالي الترجمات الكلي</div><div id="vTotalTrans" class="val">0</div></div>
+      </div>
 
-    const FEATURE_META = {
-      translate: { label: "🌐 الترجمة العادية", color: "#3b82f6" },
-      explain:   { label: "💡 وضع «اشرح لي»",   color: "#f59e0b" },
-      example:   { label: "💬 مثال استخدام",    color: "#a78bfa" }
-    };
+      <div class="section-card">
+        <div class="section-head">
+          <h2>الترجمات والأخطاء حسب الفترة</h2>
+          <div class="period-bar">
+            <button class="period-btn active" data-period="day">اليوم</button>
+            <button class="period-btn" data-period="week">7 أيام</button>
+            <button class="period-btn" data-period="month">30 يوماً</button>
+            <button class="period-btn" data-period="year">سنة</button>
+          </div>
+        </div>
+        <div class="grid" style="margin-bottom:0;">
+          <div class="card"><div class="label">الترجمات</div><div id="pTrans" class="val accent">0</div></div>
+          <div class="card"><div class="label">الأخطاء</div><div id="pErrors" class="val red">0</div></div>
+          <div class="card"><div class="label">نسبة النجاح</div><div id="pRate" class="val green">100%</div></div>
+        </div>
+      </div>
+    </div>
 
-    const ERROR_LABELS = {
-      no_key:              "لم يفعّل مفتاح API بعد",
-      auth:                "مفتاح API غير صالح",
-      access_403:          "المنطقة الجغرافية أو الصلاحية مقيّدة",
-      err_quota:           "انتهاء الحصة المجانية (429)",
-      timeout:             "انتهت مهلة رد Gemini",
-      net_down:            "انقطاع الإنترنت عند المستخدم",
-      gemini_down:         "تعثر مؤقت في سيرفر Gemini",
-      err_ssl:             "مشكلة شهادة أمان / Proxy",
-      blocked:             "حظر من فلتر السلامة في Gemini",
-      err_model:           "النموذج غير متاح في الحساب",
-      err_empty_reply:     "رد فارغ من السيرفر",
-      err_generic:         "خطأ طلب عام",
-      offline_net_down:    "تحوّل للقاموس المحلي (بدون نت)",
-      offline_gemini_down: "تحوّل للقاموس المحلي (ضغط سيرفر)",
-      offline_quota:       "تحوّل للقاموس المحلي (حصة 429)",
-      offline_timeout:     "تحوّل للقاموس المحلي (مهلة)",
-      unexpected:          "خطأ غير متوقع"
-    };
+    <div id="tab-breakdown" class="tab-panel">
+      <div class="section-card">
+        <div class="section-head"><h2>أكثر الميزات استخداماً (آخر 30 يوماً)</h2></div>
+        <div id="featuresList" class="bar-list"></div>
+      </div>
+      <div class="section-card">
+        <div class="section-head"><h2>تفصيل الأخطاء (آخر 30 يوماً)</h2></div>
+        <div id="errorsList" class="bar-list"></div>
+      </div>
+    </div>
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function compareVersionsDesc(a, b) {
-      const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
-      const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
-      const len = Math.max(pa.length, pb.length);
-      for (let i = 0; i < len; i++) {
-        const diff = (pb[i] || 0) - (pa[i] || 0);
-        if (diff !== 0) return diff;
-      }
-      return String(b || "").localeCompare(String(a || ""));
-    }
-
-    function renderDashboard() {
-      if (!latestData) return;
-      const d = latestData;
-
-      document.getElementById("dashboardContent").classList.remove("hidden");
-      document.getElementById("refreshBtn").classList.remove("hidden");
-
-      const rLabel = RANGE_LABELS[currentRange];
-      document.getElementById("transCardLbl").textContent = `الترجمات (${rLabel})`;
-      document.getElementById("errCardLbl").textContent = `الأخطاء (${rLabel})`;
-      document.getElementById("featuresRangeBadge").textContent = rLabel;
-      document.getElementById("errorsRangeBadge").textContent = rLabel;
-
-      const transVal = Number(d[`translations_${currentRange}`] ?? d.translations_today ?? 0);
-      const errVal = Number(d[`errors_${currentRange}`] ?? d.errors_today ?? 0);
-      const totalAttempts = transVal + errVal;
-      const successPct = totalAttempts > 0 ? Math.round((transVal / totalAttempts) * 100) : 100;
-
-      document.getElementById("totalUsers").textContent = Number(d.total_users ?? 0).toLocaleString();
-      document.getElementById("usersToday").textContent = Number(d.users_today ?? 0).toLocaleString();
-      document.getElementById("onlineNow").textContent = Number(d.online_now ?? 0).toLocaleString();
-      document.getElementById("transCount").textContent = transVal.toLocaleString();
-      document.getElementById("errorsCount").textContent = errVal.toLocaleString();
-      document.getElementById("newUsersToday").textContent = Number(d.new_users_today ?? 0).toLocaleString();
-      document.getElementById("successRateMeta").textContent = totalAttempts > 0 ? `نسبة النجاح: ${successPct}%` : "لا توجد محاولات في هذه الفترة";
-
-      const totalTransAll = Number(d.total_translations ?? d.translations_all ?? 0);
-      document.getElementById("totalTransMeta").textContent = `إجمالي الترجمات منذ الإطلاق: ${totalTransAll.toLocaleString()}`;
-
-      // 1. استخدام الميزات
-      const featRows = Array.isArray(d[`features_${currentRange}`]) ? d[`features_${currentRange}`] : [];
-      const featTotal = featRows.reduce((acc, r) => acc + Number(r.count || 0), 0);
-      const featEl = document.getElementById("featuresList");
-      if (!featRows.length || featTotal === 0) {
-        featEl.innerHTML = '<div class="empty-state">لا توجد ترجمات مسجّلة في هذه الفترة.</div>';
-      } else {
-        const sortedFeat = [...featRows].sort((a, b) => Number(b.count || 0) - Number(a.count || 0));
-        featEl.innerHTML = sortedFeat.map((r) => {
-          const key = String(r.detail || "translate").trim().toLowerCase() || "translate";
-          const meta = FEATURE_META[key] || { label: `🔹 ${escapeHtml(key)}`, color: "#60a5fa" };
-          const cnt = Number(r.count || 0);
-          const users = Number(r.users || 0);
-          const pct = featTotal > 0 ? Math.round((cnt / featTotal) * 100) : 0;
-          return `
-            <div class="bar-item">
-              <div class="bar-top">
-                <span>${meta.label}</span>
-                <span>${cnt.toLocaleString()} <span class="bar-sub">(${pct}% • ${users} مستخدم)</span></span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${Math.max(4, pct)}%; background:${meta.color};"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      // 2. تفصيل الأخطاء
-      const errRows = Array.isArray(d[`errors_breakdown_${currentRange}`]) ? d[`errors_breakdown_${currentRange}`] : [];
-      const errTotal = errRows.reduce((acc, r) => acc + Number(r.count || 0), 0);
-      const errUsersSum = errRows.reduce((acc, r) => acc + Number(r.users || 0), 0);
-      document.getElementById("errUsersMeta").textContent = errRows.length
-        ? `أكثر خطأ: ${ERROR_LABELS[errRows[0].detail] || errRows[0].detail}`
-        : "لا توجد أخطاء مسجّلة ✓";
-
-      const errEl = document.getElementById("errorsList");
-      if (!errRows.length || errTotal === 0) {
-        errEl.innerHTML = '<div class="empty-state">ممتاز! لا توجد أخطاء مسجّلة في هذه الفترة 🎉</div>';
-      } else {
-        const sortedErr = [...errRows].sort((a, b) => Number(b.count || 0) - Number(a.count || 0));
-        errEl.innerHTML = sortedErr.map((r) => {
-          const code = String(r.detail || "unknown").trim();
-          const arLabel = ERROR_LABELS[code] || code;
-          const cnt = Number(r.count || 0);
-          const users = Number(r.users || 0);
-          const pct = errTotal > 0 ? Math.round((cnt / errTotal) * 100) : 0;
-          const barCol = (code === "no_key" || code === "auth" || code === "access_403") ? "#ef4444" : "#f59e0b";
-          return `
-            <div class="bar-item">
-              <div class="bar-top">
-                <span>${escapeHtml(arLabel)} <span class="code-pill">${escapeHtml(code)}</span></span>
-                <span>${users} مستخدم <span class="bar-sub">(${cnt.toLocaleString()} مرة)</span></span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${Math.max(4, pct)}%; background:${barCol};"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      // 3. توزيع المستخدمين حسب الإصدار
-      const verRows = Array.isArray(d.versions) ? [...d.versions] : [];
-      const verWrap = document.getElementById("versionsWrap");
-      document.getElementById("versionsCountHint").textContent = verRows.length ? `${verRows.length} إصدار` : "";
-      if (!verRows.length) {
-        verWrap.innerHTML = '<div class="empty-state">لا توجد بيانات إصدارات بعد.</div>';
-      } else {
-        verRows.sort((a, b) => compareVersionsDesc(a.version, b.version));
-        const totalDevs = Number(d.total_users || 0) || verRows.reduce((s, v) => s + Number(v.total_users || 0), 0);
-        const rowsHtml = verRows.map((v) => {
-          const ver = escapeHtml(v.version || "غير محدد");
-          const users = Number(v.total_users || 0);
-          const online = Number(v.online_now || 0);
-          const pct = totalDevs > 0 ? Math.round((users / totalDevs) * 100) : 0;
-          return `
-            <tr>
-              <td><span class="code-pill">v${ver}</span></td>
-              <td><strong>${users.toLocaleString()}</strong> <span class="hint">(${pct}%)</span></td>
-              <td>${online > 0 ? `<span class="dot-online"></span><strong style="color:#22c55e;">${online}</strong>` : '<span class="hint">0</span>'}</td>
-            </tr>
-          `;
-        }).join("");
-
-        verWrap.innerHTML = `
-          <table class="ver-table">
+    <div id="tab-versions" class="tab-panel">
+      <div class="section-card">
+        <div class="section-head"><h2>الأجهزة المستقرة على كل إصدار</h2></div>
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th>الإصدار</th>
-                <th>الأجهزة المسجّلة</th>
-                <th>المتصلون الآن</th>
+                <th>الأجهزة المستقرة</th>
+                <th>نشط (7 أيام)</th>
+                <th>متصل الآن</th>
+                <th>النسبة</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml}</tbody>
+            <tbody id="versionsBody"></tbody>
           </table>
-        `;
-      }
-    }
+        </div>
+      </div>
+    </div>
 
-    async function loadStats(manual = false) {
-      const inputEl = document.getElementById("secretInput");
-      const rememberEl = document.getElementById("rememberChk");
-      const msgEl = document.getElementById("msg");
-      const btn = document.getElementById("loadBtn");
-      const refreshBtn = document.getElementById("refreshBtn");
-      const secret = inputEl.value.trim();
+    <div id="tab-licenses" class="tab-panel">
+      <div class="section-card">
+        <div class="section-head"><h2>توليد كود اشتراك Pro جديد</h2></div>
+        <div class="form-grid">
+          <div>
+            <label>الباقة</label>
+            <select id="licPlan">
+              <option value="pro">Pro شهري / سنوي</option>
+              <option value="vip">VIP هدية</option>
+              <option value="lifetime">مدى الحياة (Lifetime)</option>
+            </select>
+          </div>
+          <div>
+            <label>المدة بالأيام (0 = مدى الحياة)</label>
+            <input id="licDays" type="number" min="0" value="30" />
+          </div>
+          <div>
+            <label>حد الأجهزة</label>
+            <input id="licMaxDev" type="number" min="1" max="50" value="2" />
+          </div>
+          <div>
+            <label>ملاحظة (اسم المشتري / السبب)</label>
+            <input id="licNote" type="text" placeholder="مثال: اشتراك سلة #104" />
+          </div>
+        </div>
+        <button id="createLicBtn" class="btn-primary">+ توليد كود جديد</button>
+        <div id="createdBox" class="created-box" style="margin-top:12px;">
+          <div>
+            <div class="muted" style="margin-bottom:4px;">تم توليد الكود بنجاح:</div>
+            <span id="createdCode" class="code-pill"></span>
+          </div>
+          <button id="copyCreatedBtn" class="btn-ok btn-sm">نسخ الكود</button>
+        </div>
+      </div>
 
-      if (!secret) {
-        msgEl.textContent = "أدخل الرمز الخاص أولاً.";
-        return;
-      }
+      <div class="section-card">
+        <div class="section-head">
+          <h2>جميع التراخيص (<span id="licCount">0</span>)</h2>
+          <button id="reloadLicBtn" class="btn-ghost btn-sm">↻ تحديث القائمة</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الكود</th>
+                <th>الباقة</th>
+                <th>الحالة</th>
+                <th>الأجهزة</th>
+                <th>الانتهاء</th>
+                <th>ملاحظة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="licensesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-      if (manual) {
-        btn.disabled = true;
-        refreshBtn.disabled = true;
-        msgEl.textContent = "";
-      }
+<script>
+const SUPABASE_URL = "https://emvtjidptzehqjdtngpy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7qT2Wi2nh50GZLo-YzJ1aw_vqt6gxLb";
 
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/rudy_dashboard_stats`, {
-          method: "POST",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ p_secret: secret })
-        });
+let currentSecret = sessionStorage.getItem("rudy_admin_secret") || "";
+let currentStats = null;
+let currentPeriod = "day";
+let autoTimer = null;
 
-        if (!res.ok) {
-          msgEl.textContent = "تعذر جلب البيانات — تحقق من الرمز أو من تنفيذ كود SQL المحدّث في Supabase.";
-          return;
-        }
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
 
-        const data = await res.json();
-        latestData = data;
+async function rpc(fn, body) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(txt || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
 
-        if (rememberEl.checked) {
-          localStorage.setItem(STORAGE_KEY, secret);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-        }
+function semverCmp(a, b) {
+  const pa = String(a).replace(/^v/i, "").split(".").map(x => parseInt(x, 10) || 0);
+  const pb = String(b).replace(/^v/i, "").split(".").map(x => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pb[i] || 0) - (pa[i] || 0);
+    if (d !== 0) return d;
+  }
+  return String(a).localeCompare(String(b));
+}
 
-        document.getElementById("lastSync").textContent = `آخر تحديث: ${new Date().toLocaleTimeString()}`;
-        msgEl.textContent = "";
-        renderDashboard();
+function renderPeriod() {
+  if (!currentStats) return;
+  const t = Number(currentStats[`translations_${currentPeriod}`] || 0);
+  const e = Number(currentStats[`errors_${currentPeriod}`] || 0);
+  const tot = t + e;
+  const rate = tot > 0 ? ((t / tot) * 100).toFixed(1) + "%" : "100%";
+  document.getElementById("pTrans").textContent = t.toLocaleString("en-US");
+  document.getElementById("pErrors").textContent = e.toLocaleString("en-US");
+  document.getElementById("pRate").textContent = rate;
+}
 
-        if (!refreshTimer) {
-          refreshTimer = setInterval(() => loadStats(false), 30000);
-        }
-      } catch (err) {
-        msgEl.textContent = "تعذر الاتصال بـ Supabase — تحقق من الإنترنت.";
-      } finally {
-        btn.disabled = false;
-        refreshBtn.disabled = false;
-      }
-    }
+function renderBars(containerId, items, isErr) {
+  const el = document.getElementById(containerId);
+  if (!Array.isArray(items) || items.length === 0) {
+    el.innerHTML = `<div class="muted">لا توجد بيانات خلال آخر 30 يوماً.</div>`;
+    return;
+  }
+  const maxVal = Math.max(1, ...items.map(i => Number(i.count || 0)));
+  el.innerHTML = items.map(i => {
+    const c = Number(i.count || 0);
+    const pct = Math.max(2, Math.round((c / maxVal) * 100));
+    return `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span>${esc(i.name)}</span>
+          <strong>${c.toLocaleString("en-US")}</strong>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${isErr ? "err-fill" : ""}" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join("");
+}
 
-    document.getElementById("rangeGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-btn");
-      if (!btn) return;
-      currentRange = btn.dataset.range || "day";
-      document.querySelectorAll("#rangeGroup .seg-btn").forEach((b) => {
-        b.classList.toggle("active", b === btn);
-      });
-      renderDashboard();
-    });
+function renderStats(d) {
+  currentStats = d;
+  document.getElementById("vTotalUsers").textContent = Number(d.total_users || 0).toLocaleString("en-US");
+  document.getElementById("vOnlineNow").textContent = Number(d.online_now || 0).toLocaleString("en-US");
+  document.getElementById("vUsersToday").textContent = Number(d.users_today || 0).toLocaleString("en-US");
+  document.getElementById("vNewToday").textContent = Number(d.new_users_today || 0).toLocaleString("en-US");
+  document.getElementById("vActiveLic").textContent = Number(d.active_licenses || 0).toLocaleString("en-US");
+  document.getElementById("vTotalTrans").textContent = Number(d.total_translations || 0).toLocaleString("en-US");
+  document.getElementById("lastUpdated").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-SA");
+  renderPeriod();
+  renderBars("featuresList", d.features_30d, false);
+  renderBars("errorsList", d.errors_30d, true);
 
-    document.getElementById("secretInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") loadStats(true);
-    });
+  const vers = Array.isArray(d.versions) ? [...d.versions].sort((a, b) => semverCmp(a.version, b.version)) : [];
+  const totalDev = Math.max(1, vers.reduce((s, v) => s + Number(v.total_users || 0), 0));
+  document.getElementById("versionsBody").innerHTML = vers.length ? vers.map(v => {
+    const u = Number(v.total_users || 0);
+    const pct = ((u / totalDev) * 100).toFixed(1);
+    return `<tr>
+      <td><span class="code-pill">${esc(v.version)}</span></td>
+      <td><strong>${u.toLocaleString("en-US")}</strong></td>
+      <td>${Number(v.active_7d || 0).toLocaleString("en-US")}</td>
+      <td style="color:var(--green);font-weight:600;">${Number(v.online_now || 0).toLocaleString("en-US")}</td>
+      <td>${pct}%</td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="5" class="muted">لا توجد بيانات إصدارات.</td></tr>`;
+}
 
-    document.getElementById("rememberChk").addEventListener("change", (e) => {
-      if (!e.target.checked) {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    });
+async function loadLicenses() {
+  const data = await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "list" });
+  const rows = Array.isArray(data.licenses) ? data.licenses : [];
+  document.getElementById("licCount").textContent = rows.length;
+  const tbody = document.getElementById("licensesBody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="muted">لا توجد تراخيص بعد.</td></tr>`;
+    return;
+  }
+  const now = Date.now();
+  tbody.innerHTML = rows.map(l => {
+    const expMs = l.expires_at ? Date.parse(l.expires_at) : null;
+    const isExp = expMs !== null && expMs <= now;
+    const statusBadge = !l.is_active
+      ? `<span class="badge badge-off">معطّل</span>`
+      : isExp
+        ? `<span class="badge badge-exp">منتهي</span>`
+        : `<span class="badge badge-ok">نشط</span>`;
+    const expText = l.expires_at ? new Date(l.expires_at).toLocaleDateString("en-CA") : "مدى الحياة";
+    const codeEsc = esc(l.license_code);
+    return `<tr>
+      <td><span class="code-pill">${codeEsc}</span></td>
+      <td>${esc(l.plan)}</td>
+      <td>${statusBadge}</td>
+      <td>${Number(l.devices_used || 0)} / ${Number(l.max_devices || 2)}</td>
+      <td>${expText}</td>
+      <td>${esc(l.note || "—")}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn-ghost btn-sm" onclick="copyCode('${codeEsc}')">نسخ</button>
+        <button class="btn-ghost btn-sm" onclick="toggleLic('${codeEsc}')">${l.is_active ? "تعطيل" : "تفعيل"}</button>
+        <button class="btn-danger btn-sm" onclick="resetLicDevices('${codeEsc}')">تصفير الأجهزة</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
 
-    // استعادة الرمز المحفوظ تلقائياً إن اختار المستخدم تذكره
-    (function initSavedSecret() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        document.getElementById("secretInput").value = saved;
-        document.getElementById("rememberChk").checked = true;
-        loadStats(false);
-      }
-    })();
-  </script>
+window.copyCode = async (code) => {
+  try { await navigator.clipboard.writeText(code); alert("تم نسخ الكود: " + code); } catch {}
+};
+window.toggleLic = async (code) => {
+  await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "toggle", p_code: code });
+  await Promise.all([loadLicenses(), loadStats()]);
+};
+window.resetLicDevices = async (code) => {
+  if (!confirm("تصفير جميع الأجهزة المرتبطة بهذا الكود؟")) return;
+  await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "reset_devices", p_code: code });
+  await loadLicenses();
+};
+
+async function loadStats() {
+  const data = await rpc("rudy_dashboard_stats", { p_secret: currentSecret });
+  renderStats(data);
+}
+
+async function enterDashboard(secret) {
+  currentSecret = secret;
+  await loadStats();
+  sessionStorage.setItem("rudy_admin_secret", secret);
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashBox").classList.remove("hidden");
+  loadLicenses().catch(() => {});
+  if (autoTimer) clearInterval(autoTimer);
+  autoTimer = setInterval(() => loadStats().catch(() => {}), 20000);
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  const sec = document.getElementById("secretInput").value.trim();
+  const err = document.getElementById("loginErr");
+  err.textContent = "";
+  if (!sec) { err.textContent = "أدخل الرمز السري أولاً"; return; }
+  try {
+    await enterDashboard(sec);
+  } catch {
+    err.textContent = "الرمز السري غير صحيح أو تعذّر الاتصال بـ Supabase";
+  }
+};
+document.getElementById("secretInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("loginBtn").click();
+});
+document.getElementById("refreshBtn").onclick = () => { loadStats(); loadLicenses().catch(() => {}); };
+document.getElementById("reloadLicBtn").onclick = () => loadLicenses();
+document.getElementById("logoutBtn").onclick = () => {
+  sessionStorage.removeItem("rudy_admin_secret");
+  currentSecret = "";
+  if (autoTimer) clearInterval(autoTimer);
+  document.getElementById("dashBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("secretInput").value = "";
+};
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "licenses") loadLicenses().catch(() => {});
+  };
+});
+
+document.querySelectorAll(".period-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentPeriod = btn.dataset.period;
+    renderPeriod();
+  };
+});
+
+document.getElementById("licPlan").onchange = (e) => {
+  if (e.target.value === "lifetime") document.getElementById("licDays").value = "0";
+};
+
+document.getElementById("createLicBtn").onclick = async () => {
+  const plan = document.getElementById("licPlan").value;
+  const days = parseInt(document.getElementById("licDays").value, 10) || 0;
+  const maxDev = parseInt(document.getElementById("licMaxDev").value, 10) || 2;
+  const note = document.getElementById("licNote").value.trim();
+  const res = await rpc("rudy_admin_licenses", {
+    p_secret: currentSecret, p_action: "create", p_plan: plan,
+    p_days: days, p_max_devices: maxDev, p_note: note,
+  });
+  if (res && res.ok && res.license) {
+    document.getElementById("createdCode").textContent = res.license.license_code;
+    document.getElementById("createdBox").style.display = "flex";
+    document.getElementById("licNote").value = "";
+    await Promise.all([loadLicenses(), loadStats()]);
+  }
+};
+
+document.getElementById("copyCreatedBtn").onclick = () => {
+  const code = document.getElementById("createdCode").textContent.trim();
+  if (code) window.copyCode(code);
+};
+
+if (currentSecret) {
+  enterDashboard(currentSecret).catch(() => {
+    sessionStorage.removeItem("rudy_admin_secret");
+    currentSecret = "";
+  });
+}
+</script>
 </body>
 </html>
