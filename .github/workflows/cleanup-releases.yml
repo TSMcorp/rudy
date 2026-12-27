@@ -12,7 +12,7 @@ jobs:
   archive_old_releases:
     runs-on: ubuntu-latest
     steps:
-      - name: Convert releases older than latest 3 to private drafts
+      - name: Convert app releases older than latest 3 to private drafts
         uses: actions/github-script@v7
         with:
           script: |
@@ -25,14 +25,15 @@ jobs:
               per_page: 100,
             });
 
+            // Only archive versioned app releases (v1.x.x); never touch addon releases like manga-addon-v1
             const published = releases
-              .filter(r => !r.draft)
+              .filter(r => !r.draft && /^v\d/i.test(r.tag_name || ''))
               .sort((a, b) => new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at));
 
             const toHide = published.slice(KEEP);
 
             for (const rel of toHide) {
-              console.log(`Hiding old release as draft: ${rel.tag_name}`);
+              console.log(`Hiding old app release as draft: ${rel.tag_name}`);
               await github.rest.repos.updateRelease({
                 owner,
                 repo,
