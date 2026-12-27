@@ -1,6 +1,7 @@
 {
-  "version": "1.9.7",
-  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.9.7/rudy-setup.exe",
+  "version": "1.9.8",
+  "download_url": "https://github.com/TSMcorp/rudy/releases/download/v1.9.8/rudy-setup.exe",
   "show_notes": true,
-  "release_notes": "✨ الجديد في rudy v1.9.7:\n• 🎁 تجربة مجانية فورية: 25 ترجمة مجانية فور التثبيت بدون الحاجة لمفتاح API، مع إمكانية إضافة مفتاحك المجاني في أي وقت لاستخدام يومي أكبر.\n• 🗑 زر «مسح الكاش» في الإعدادات لحذف الترجمات المحفوظة بضغطة زر.\n• 🔒 حماية أفضل للحافظة وخصوصيتك، مع تحسينات في الاختصارات وحفظ بطاقات المشاركة الطويلة.\n\n---\n✨ What's New in rudy v1.9.7:\n• 🎁 Instant Free Trial: 25 free translations right after install — no API key needed upfront (add your own free key anytime for a larger daily quota).\n• 🗑 New 'Clear Cache' button in Settings to clear saved translations in one click.\n• 🔒 Safer clipboard handling and stronger privacy, plus smoother shortcuts and long shareable cards."
+  "release_notes": "• بث مباشر فوري للنصوص الطويلة أثناء الترجمة.\n• دعم نسخ جداول Excel مع الحفاظ على الأعمدة.\n• إضافة نافذة الأسئلة الشائعة ومساعد rudy داخل الإعدادات.\n• تحسينات أمنية شاملة لحماية مفتاح API والحافظة واستقرار التطبيق.",
+  "pro_public_release": false
 }
