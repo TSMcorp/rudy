@@ -12,7 +12,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
-  .wrap { max-width: 1120px; margin: 0 auto; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
   .login-card {
     max-width: 400px; margin: 10vh auto; background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
@@ -69,8 +69,6 @@
   .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
   .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
   .section-head h2 { font-size: 16px; }
-  .head-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .sort-select { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; background: var(--surface-2); }
   .period-bar { display: flex; gap: 6px; }
   .period-btn { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; }
   .period-btn.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
@@ -83,17 +81,13 @@
   .bar-fill.err-fill { background: linear-gradient(90deg, #f97316, var(--red)); }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
   .table-wrap { overflow-x: auto; }
   .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
   .badge-ok { background: rgba(34,197,94,0.16); color: #86efac; }
   .badge-off { background: rgba(239,68,68,0.16); color: #fca5a5; }
   .badge-exp { background: rgba(245,158,11,0.16); color: #fcd34d; }
-  .badge-live { background: rgba(34,197,94,0.2); color: #86efac; }
-  .badge-recent { background: rgba(56,189,248,0.16); color: #7dd3fc; }
-  .badge-stale { background: rgba(148,163,184,0.15); color: #cbd5e1; }
-  .sub-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
   .code-pill {
     font-family: Consolas, monospace; background: var(--bg); border: 1px solid var(--border);
     padding: 4px 8px; border-radius: 7px; font-size: 12px; direction: ltr; display: inline-block;
@@ -234,15 +228,8 @@
 
       <div class="section-card">
         <div class="section-head">
-          <h2>جميع التراخيص (<span id="licCount">0</span>) <span id="licActiveSummary" class="muted" style="font-weight:400;margin-right:6px;"></span></h2>
-          <div class="head-controls">
-            <select id="licSort" class="sort-select" title="ترتيب القائمة">
-              <option value="created_desc">الترتيب: الأحدث إنشاءً</option>
-              <option value="active_desc">الترتيب: الأحدث نشاطاً</option>
-              <option value="active_asc">الترتيب: الأقدم / غير مفعّل</option>
-            </select>
-            <button id="reloadLicBtn" class="btn-ghost btn-sm">↻ تحديث القائمة</button>
-          </div>
+          <h2>جميع التراخيص (<span id="licCount">0</span>)</h2>
+          <button id="reloadLicBtn" class="btn-ghost btn-sm">↻ تحديث القائمة</button>
         </div>
         <div class="table-wrap">
           <table>
@@ -252,7 +239,6 @@
                 <th>الباقة</th>
                 <th>الحالة</th>
                 <th>الأجهزة</th>
-                <th>آخر نشاط</th>
                 <th>الانتهاء</th>
                 <th>ملاحظة</th>
                 <th>إجراءات</th>
@@ -272,7 +258,6 @@ const SUPABASE_KEY = "sb_publishable_7qT2Wi2nh50GZLo-YzJ1aw_vqt6gxLb";
 
 let currentSecret = sessionStorage.getItem("rudy_admin_secret") || "";
 let currentStats = null;
-let currentLicenses = [];
 let currentPeriod = "day";
 let autoTimer = null;
 
@@ -307,45 +292,6 @@ function semverCmp(a, b) {
     if (d !== 0) return d;
   }
   return String(a).localeCompare(String(b));
-}
-
-function formatActivityCell(lastIso, firstIso) {
-  if (!lastIso) {
-    return `<span class="muted">لم يُفعَّل بعد</span>`;
-  }
-  const lastMs = Date.parse(lastIso);
-  if (!Number.isFinite(lastMs)) {
-    return `<span class="muted">—</span>`;
-  }
-  const diffMin = Math.max(0, Math.floor((Date.now() - lastMs) / 60000));
-  let label = "";
-  let cls = "badge-stale";
-  if (diffMin < 15) {
-    label = "نشط الآن";
-    cls = "badge-live";
-  } else if (diffMin < 60) {
-    label = `منذ ${diffMin} د`;
-    cls = "badge-live";
-  } else if (diffMin < 24 * 60) {
-    const hrs = Math.floor(diffMin / 60);
-    label = hrs === 1 ? "منذ ساعة" : hrs === 2 ? "منذ ساعتين" : `منذ ${hrs} س`;
-    cls = "badge-live";
-  } else if (diffMin < 7 * 24 * 60) {
-    const days = Math.floor(diffMin / (24 * 60));
-    label = days === 1 ? "منذ يوم" : days === 2 ? "منذ يومين" : `منذ ${days} أيام`;
-    cls = "badge-recent";
-  } else {
-    const days = Math.floor(diffMin / (24 * 60));
-    label = `منذ ${days} يوماً`;
-    cls = "badge-stale";
-  }
-  const fullLast = new Date(lastMs).toLocaleString("ar-SA");
-  const firstText = firstIso && Number.isFinite(Date.parse(firstIso))
-    ? new Date(firstIso).toLocaleDateString("en-CA")
-    : "";
-  const titleAttr = esc(`آخر تواصل: ${fullLast}${firstText ? " | أول تفعيل: " + firstText : ""}`);
-  const sub = firstText ? `<span class="sub-meta">أول تفعيل: ${esc(firstText)}</span>` : "";
-  return `<span class="badge ${cls}" title="${titleAttr}">${esc(label)}</span>${sub}`;
 }
 
 function renderPeriod() {
@@ -408,27 +354,13 @@ function renderStats(d) {
   }).join("") : `<tr><td colspan="5" class="muted">لا توجد بيانات إصدارات.</td></tr>`;
 }
 
-function renderLicensesTable() {
-  const sortMode = document.getElementById("licSort").value;
-  const rows = [...currentLicenses];
-  if (sortMode === "active_desc") {
-    rows.sort((a, b) => (Date.parse(b.last_seen_at || "") || 0) - (Date.parse(a.last_seen_at || "") || 0));
-  } else if (sortMode === "active_asc") {
-    rows.sort((a, b) => (Date.parse(a.last_seen_at || "") || 0) - (Date.parse(b.last_seen_at || "") || 0));
-  } else {
-    rows.sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0));
-  }
-
+async function loadLicenses() {
+  const data = await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "list" });
+  const rows = Array.isArray(data.licenses) ? data.licenses : [];
   document.getElementById("licCount").textContent = rows.length;
-  const activatedCount = rows.filter(l => Number(l.devices_used || 0) > 0 || Boolean(l.last_seen_at)).length;
-  const active24hCount = rows.filter(l => l.last_seen_at && (Date.now() - Date.parse(l.last_seen_at)) <= 24 * 3600 * 1000).length;
-  document.getElementById("licActiveSummary").textContent = rows.length
-    ? `· مفعّل: ${activatedCount} · نشط آخر 24 س: ${active24hCount}`
-    : "";
-
   const tbody = document.getElementById("licensesBody");
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="8" class="muted">لا توجد تراخيص بعد.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="muted">لا توجد تراخيص بعد.</td></tr>`;
     return;
   }
   const now = Date.now();
@@ -447,63 +379,29 @@ function renderLicensesTable() {
       <td>${esc(l.plan)}</td>
       <td>${statusBadge}</td>
       <td>${Number(l.devices_used || 0)} / ${Number(l.max_devices || 2)}</td>
-      <td>${formatActivityCell(l.last_seen_at, l.first_seen_at)}</td>
       <td>${expText}</td>
       <td>${esc(l.note || "—")}</td>
       <td style="white-space:nowrap;">
-        <button class="btn-ghost btn-sm" data-action="copy" data-code="${codeEsc}">نسخ</button>
-        <button class="btn-ghost btn-sm" data-action="toggle" data-code="${codeEsc}">${l.is_active ? "تعطيل" : "تفعيل"}</button>
-        <button class="btn-danger btn-sm" data-action="reset" data-code="${codeEsc}">تصفير الأجهزة</button>
+        <button class="btn-ghost btn-sm" onclick="copyCode('${codeEsc}')">نسخ</button>
+        <button class="btn-ghost btn-sm" onclick="toggleLic('${codeEsc}')">${l.is_active ? "تعطيل" : "تفعيل"}</button>
+        <button class="btn-danger btn-sm" onclick="resetLicDevices('${codeEsc}')">تصفير الأجهزة</button>
       </td>
     </tr>`;
   }).join("");
 }
 
-async function loadLicenses() {
-  let data;
-  try {
-    data = await rpc("rudy_admin_licenses_v2", { p_secret: currentSecret });
-  } catch {
-    data = await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "list" });
-  }
-  currentLicenses = Array.isArray(data && data.licenses) ? data.licenses : [];
-  renderLicensesTable();
-}
-
-async function copyCodeWithFeedback(code, btnEl) {
-  try {
-    await navigator.clipboard.writeText(code);
-    if (btnEl) {
-      const orig = btnEl.textContent;
-      btnEl.textContent = "✓ نُسخ";
-      setTimeout(() => { btnEl.textContent = orig; }, 1400);
-    }
-  } catch {
-    alert("الكود: " + code);
-  }
-}
-
-document.getElementById("licensesBody").addEventListener("click", async (e) => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
-  const action = btn.dataset.action;
-  const code = btn.dataset.code || "";
-  if (!code) return;
-  try {
-    if (action === "copy") {
-      await copyCodeWithFeedback(code, btn);
-    } else if (action === "toggle") {
-      await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "toggle", p_code: code });
-      await Promise.all([loadLicenses(), loadStats()]);
-    } else if (action === "reset") {
-      if (!confirm("تصفير جميع الأجهزة المرتبطة بهذا الكود؟")) return;
-      await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "reset_devices", p_code: code });
-      await loadLicenses();
-    }
-  } catch (err) {
-    alert("تعذّر تنفيذ الإجراء: " + (err && err.message ? err.message : "خطأ غير معروف"));
-  }
-});
+window.copyCode = async (code) => {
+  try { await navigator.clipboard.writeText(code); alert("تم نسخ الكود: " + code); } catch {}
+};
+window.toggleLic = async (code) => {
+  await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "toggle", p_code: code });
+  await Promise.all([loadLicenses(), loadStats()]);
+};
+window.resetLicDevices = async (code) => {
+  if (!confirm("تصفير جميع الأجهزة المرتبطة بهذا الكود؟")) return;
+  await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "reset_devices", p_code: code });
+  await loadLicenses();
+};
 
 async function loadStats() {
   const data = await rpc("rudy_dashboard_stats", { p_secret: currentSecret });
@@ -536,12 +434,10 @@ document.getElementById("secretInput").addEventListener("keydown", e => {
   if (e.key === "Enter") document.getElementById("loginBtn").click();
 });
 document.getElementById("refreshBtn").onclick = () => { loadStats(); loadLicenses().catch(() => {}); };
-document.getElementById("reloadLicBtn").onclick = () => loadLicenses().catch(() => {});
-document.getElementById("licSort").onchange = () => renderLicensesTable();
+document.getElementById("reloadLicBtn").onclick = () => loadLicenses();
 document.getElementById("logoutBtn").onclick = () => {
   sessionStorage.removeItem("rudy_admin_secret");
   currentSecret = "";
-  currentLicenses = [];
   if (autoTimer) clearInterval(autoTimer);
   document.getElementById("dashBox").classList.add("hidden");
   document.getElementById("loginBox").classList.remove("hidden");
@@ -572,29 +468,25 @@ document.getElementById("licPlan").onchange = (e) => {
 };
 
 document.getElementById("createLicBtn").onclick = async () => {
-  try {
-    const plan = document.getElementById("licPlan").value;
-    const days = parseInt(document.getElementById("licDays").value, 10) || 0;
-    const maxDev = parseInt(document.getElementById("licMaxDev").value, 10) || 2;
-    const note = document.getElementById("licNote").value.trim();
-    const res = await rpc("rudy_admin_licenses", {
-      p_secret: currentSecret, p_action: "create", p_plan: plan,
-      p_days: days, p_max_devices: maxDev, p_note: note,
-    });
-    if (res && res.ok && res.license) {
-      document.getElementById("createdCode").textContent = res.license.license_code;
-      document.getElementById("createdBox").style.display = "flex";
-      document.getElementById("licNote").value = "";
-      await Promise.all([loadLicenses(), loadStats()]);
-    }
-  } catch (err) {
-    alert("تعذّر توليد الكود: " + (err && err.message ? err.message : "خطأ غير معروف"));
+  const plan = document.getElementById("licPlan").value;
+  const days = parseInt(document.getElementById("licDays").value, 10) || 0;
+  const maxDev = parseInt(document.getElementById("licMaxDev").value, 10) || 2;
+  const note = document.getElementById("licNote").value.trim();
+  const res = await rpc("rudy_admin_licenses", {
+    p_secret: currentSecret, p_action: "create", p_plan: plan,
+    p_days: days, p_max_devices: maxDev, p_note: note,
+  });
+  if (res && res.ok && res.license) {
+    document.getElementById("createdCode").textContent = res.license.license_code;
+    document.getElementById("createdBox").style.display = "flex";
+    document.getElementById("licNote").value = "";
+    await Promise.all([loadLicenses(), loadStats()]);
   }
 };
 
-document.getElementById("copyCreatedBtn").onclick = (e) => {
+document.getElementById("copyCreatedBtn").onclick = () => {
   const code = document.getElementById("createdCode").textContent.trim();
-  if (code) copyCodeWithFeedback(code, e.currentTarget);
+  if (code) window.copyCode(code);
 };
 
 if (currentSecret) {
