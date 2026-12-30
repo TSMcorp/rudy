@@ -297,7 +297,13 @@ async function rpc(fn, body) {
   });
   if (!res.ok) {
     const txt = await res.text();
-    throw new Error(txt || `HTTP ${res.status}`);
+    const err = new Error(txt || `HTTP ${res.status}`);
+    err.status = res.status;
+    try {
+      const parsed = JSON.parse(txt);
+      if (parsed && typeof parsed === "object" && parsed.code) err.code = String(parsed.code);
+    } catch { /* non-JSON body */ }
+    throw err;
   }
   return res.json();
 }
@@ -476,7 +482,7 @@ async function loadLicenses() {
     data = await rpc("rudy_admin_licenses_v2", { p_secret: currentSecret });
   } catch (err) {
     const msg = String((err && err.message) || "");
-    if (msg.includes("PGRST202") || msg.includes("404") || msg.includes("Could not find")) {
+    if ((err && err.code === "PGRST202") || (err && err.status === 404 && msg.includes("rudy_admin_licenses_v2"))) {
       data = await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "list" });
     } else {
       throw err;
