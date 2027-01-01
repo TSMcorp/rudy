@@ -12,7 +12,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
-  .wrap { max-width: 1040px; margin: 0 auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
   .login-card {
     max-width: 400px; margin: 10vh auto; background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
@@ -69,6 +69,8 @@
   .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
   .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
   .section-head h2 { font-size: 16px; }
+  .head-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sort-select { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; background: var(--surface-2); }
   .period-bar { display: flex; gap: 6px; }
   .period-btn { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; }
   .period-btn.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
@@ -81,13 +83,20 @@
   .bar-fill.err-fill { background: linear-gradient(90deg, #f97316, var(--red)); }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
   .table-wrap { overflow-x: auto; }
   .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
   .badge-ok { background: rgba(34,197,94,0.16); color: #86efac; }
   .badge-off { background: rgba(239,68,68,0.16); color: #fca5a5; }
   .badge-exp { background: rgba(245,158,11,0.16); color: #fcd34d; }
+  .badge-live { background: rgba(34,197,94,0.2); color: #86efac; }
+  .badge-recent { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+  .badge-stale { background: rgba(148,163,184,0.15); color: #cbd5e1; }
+  .badge-plus { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+  .badge-pro { background: rgba(129,140,248,0.22); color: #c7d2fe; }
+  .badge-vip { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .sub-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
   .code-pill {
     font-family: Consolas, monospace; background: var(--bg); border: 1px solid var(--border);
     padding: 4px 8px; border-radius: 7px; font-size: 12px; direction: ltr; display: inline-block;
@@ -106,7 +115,7 @@
 <div class="wrap">
   <div id="loginBox" class="login-card">
     <h1>لوحة متابعة rudy</h1>
-    <p>أدخل الرمز السري للمطوّر لعرض الإحصائيات وإدارة تراخيص Pro</p>
+    <p>أدخل الرمز السري للمطوّر لعرض الإحصائيات وإدارة تراخيص Plus و Pro</p>
     <input id="secretInput" type="password" placeholder="الرمز السري" autocomplete="current-password" />
     <button id="loginBtn" class="btn-primary" style="width:100%;margin-top:12px;">دخول</button>
     <div id="loginErr" class="err"></div>
@@ -129,7 +138,7 @@
       <button class="tab-btn active" data-tab="overview">📊 نظرة عامة</button>
       <button class="tab-btn" data-tab="breakdown">🔍 الأخطاء والميزات</button>
       <button class="tab-btn" data-tab="versions">📦 الإصدارات</button>
-      <button class="tab-btn" data-tab="licenses">🔑 التراخيص (Pro)</button>
+      <button class="tab-btn" data-tab="licenses">🔑 التراخيص (Plus / Pro)</button>
     </div>
 
     <div id="tab-overview" class="tab-panel active">
@@ -138,7 +147,7 @@
         <div class="card"><div class="label">متصلون الآن (5 د)</div><div id="vOnlineNow" class="val green">0</div></div>
         <div class="card"><div class="label">نشطون اليوم</div><div id="vUsersToday" class="val">0</div></div>
         <div class="card"><div class="label">جدد اليوم</div><div id="vNewToday" class="val">0</div></div>
-        <div class="card"><div class="label">تراخيص Pro النشطة</div><div id="vActiveLic" class="val amber">0</div></div>
+        <div class="card"><div class="label">التراخيص النشطة (Plus / Pro)</div><div id="vActiveLic" class="val amber">0</div></div>
         <div class="card"><div class="label">إجمالي الترجمات الكلي</div><div id="vTotalTrans" class="val">0</div></div>
       </div>
 
@@ -193,23 +202,23 @@
 
     <div id="tab-licenses" class="tab-panel">
       <div class="section-card">
-        <div class="section-head"><h2>توليد كود اشتراك Pro جديد</h2></div>
+        <div class="section-head"><h2>توليد كود اشتراك جديد (Plus / Pro)</h2></div>
         <div class="form-grid">
           <div>
             <label>الباقة</label>
             <select id="licPlan">
-              <option value="pro">Pro شهري / سنوي</option>
-              <option value="vip">VIP هدية</option>
-              <option value="lifetime">مدى الحياة (Lifetime)</option>
+              <option value="plus">Plus — العمل والدراسة (5 ر.س/شهر | 12/3 شهور | 39/سنة)</option>
+              <option value="pro" selected>Pro — الألعاب والمانجا والشاملة (9 ر.س/شهر | 22/3 شهور | 69/سنة)</option>
+              <option value="vip">VIP هدية (صلاحيات Pro كاملة)</option>
             </select>
           </div>
           <div>
-            <label>المدة بالأيام (0 = مدى الحياة)</label>
-            <input id="licDays" type="number" min="0" value="30" />
+            <label>المدة بالأيام (7 تجربة / 30 شهري / 90 ربع سنوي / 365 سنوي)</label>
+            <input id="licDays" type="number" min="1" value="30" />
           </div>
           <div>
             <label>حد الأجهزة</label>
-            <input id="licMaxDev" type="number" min="1" max="50" value="2" />
+            <input id="licMaxDev" type="number" min="1" max="50" value="3" />
           </div>
           <div>
             <label>ملاحظة (اسم المشتري / السبب)</label>
@@ -228,8 +237,15 @@
 
       <div class="section-card">
         <div class="section-head">
-          <h2>جميع التراخيص (<span id="licCount">0</span>)</h2>
-          <button id="reloadLicBtn" class="btn-ghost btn-sm">↻ تحديث القائمة</button>
+          <h2>جميع التراخيص (<span id="licCount">0</span>) <span id="licActiveSummary" class="muted" style="font-weight:400;margin-right:6px;"></span></h2>
+          <div class="head-controls">
+            <select id="licSort" class="sort-select" title="ترتيب القائمة">
+              <option value="created_desc">الترتيب: الأحدث إنشاءً</option>
+              <option value="active_desc">الترتيب: الأحدث نشاطاً</option>
+              <option value="active_asc">الترتيب: الأقدم / غير مفعّل</option>
+            </select>
+            <button id="reloadLicBtn" class="btn-ghost btn-sm">↻ تحديث القائمة</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -239,6 +255,7 @@
                 <th>الباقة</th>
                 <th>الحالة</th>
                 <th>الأجهزة</th>
+                <th>آخر نشاط</th>
                 <th>الانتهاء</th>
                 <th>ملاحظة</th>
                 <th>إجراءات</th>
@@ -255,9 +272,11 @@
 <script>
 const SUPABASE_URL = "https://emvtjidptzehqjdtngpy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7qT2Wi2nh50GZLo-YzJ1aw_vqt6gxLb";
+const ADMIN_API_URL = `${SUPABASE_URL}/functions/v1/rudy-admin-api`;
 
 let currentSecret = sessionStorage.getItem("rudy_admin_secret") || "";
 let currentStats = null;
+let currentLicenses = [];
 let currentPeriod = "day";
 let autoTimer = null;
 
@@ -267,21 +286,27 @@ function esc(s) {
   }[c]));
 }
 
-async function rpc(fn, body) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+async function adminApi(action, params = {}) {
+  const res = await fetch(ADMIN_API_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "apikey": SUPABASE_KEY,
       "Authorization": `Bearer ${SUPABASE_KEY}`,
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ secret: currentSecret, action, ...params }),
   });
+  const txt = await res.text();
+  let parsed = null;
+  try { parsed = txt ? JSON.parse(txt) : null; } catch { /* non-JSON */ }
   if (!res.ok) {
-    const txt = await res.text();
-    throw new Error(txt || `HTTP ${res.status}`);
+    const code = (parsed && parsed.error) ? String(parsed.error) : `HTTP_${res.status}`;
+    const err = new Error(code);
+    err.status = res.status;
+    err.code = code;
+    throw err;
   }
-  return res.json();
+  return parsed;
 }
 
 function semverCmp(a, b) {
@@ -292,6 +317,45 @@ function semverCmp(a, b) {
     if (d !== 0) return d;
   }
   return String(a).localeCompare(String(b));
+}
+
+function formatActivityCell(lastIso, firstIso) {
+  if (!lastIso) {
+    return `<span class="muted">لم يُفعَّل بعد</span>`;
+  }
+  const lastMs = Date.parse(lastIso);
+  if (!Number.isFinite(lastMs)) {
+    return `<span class="muted">—</span>`;
+  }
+  const diffMin = Math.max(0, Math.floor((Date.now() - lastMs) / 60000));
+  let label = "";
+  let cls = "badge-stale";
+  if (diffMin < 15) {
+    label = "نشط الآن";
+    cls = "badge-live";
+  } else if (diffMin < 60) {
+    label = `منذ ${diffMin} د`;
+    cls = "badge-live";
+  } else if (diffMin < 24 * 60) {
+    const hrs = Math.floor(diffMin / 60);
+    label = hrs === 1 ? "منذ ساعة" : hrs === 2 ? "منذ ساعتين" : `منذ ${hrs} س`;
+    cls = "badge-live";
+  } else if (diffMin < 7 * 24 * 60) {
+    const days = Math.floor(diffMin / (24 * 60));
+    label = days === 1 ? "منذ يوم" : days === 2 ? "منذ يومين" : `منذ ${days} أيام`;
+    cls = "badge-recent";
+  } else {
+    const days = Math.floor(diffMin / (24 * 60));
+    label = `منذ ${days} يوماً`;
+    cls = "badge-stale";
+  }
+  const fullLast = new Date(lastMs).toLocaleString("ar-SA");
+  const firstText = firstIso && Number.isFinite(Date.parse(firstIso))
+    ? new Date(firstIso).toLocaleDateString("en-CA")
+    : "";
+  const titleAttr = esc(`آخر تواصل: ${fullLast}${firstText ? " | أول تفعيل: " + firstText : ""}`);
+  const sub = firstText ? `<span class="sub-meta">أول تفعيل: ${esc(firstText)}</span>` : "";
+  return `<span class="badge ${cls}" title="${titleAttr}">${esc(label)}</span>${sub}`;
 }
 
 function renderPeriod() {
@@ -354,13 +418,27 @@ function renderStats(d) {
   }).join("") : `<tr><td colspan="5" class="muted">لا توجد بيانات إصدارات.</td></tr>`;
 }
 
-async function loadLicenses() {
-  const data = await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "list" });
-  const rows = Array.isArray(data.licenses) ? data.licenses : [];
+function renderLicensesTable() {
+  const sortMode = document.getElementById("licSort").value;
+  const rows = [...currentLicenses];
+  if (sortMode === "active_desc") {
+    rows.sort((a, b) => (Date.parse(b.last_seen_at || "") || 0) - (Date.parse(a.last_seen_at || "") || 0));
+  } else if (sortMode === "active_asc") {
+    rows.sort((a, b) => (Date.parse(a.last_seen_at || "") || 0) - (Date.parse(b.last_seen_at || "") || 0));
+  } else {
+    rows.sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0));
+  }
+
   document.getElementById("licCount").textContent = rows.length;
+  const activatedCount = rows.filter(l => Number(l.devices_used || 0) > 0 || Boolean(l.last_seen_at)).length;
+  const active24hCount = rows.filter(l => l.last_seen_at && (Date.now() - Date.parse(l.last_seen_at)) <= 24 * 3600 * 1000).length;
+  document.getElementById("licActiveSummary").textContent = rows.length
+    ? `· مفعّل: ${activatedCount} · نشط آخر 24 س: ${active24hCount}`
+    : "";
+
   const tbody = document.getElementById("licensesBody");
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="muted">لا توجد تراخيص بعد.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="muted">لا توجد تراخيص بعد.</td></tr>`;
     return;
   }
   const now = Date.now();
@@ -372,39 +450,76 @@ async function loadLicenses() {
       : isExp
         ? `<span class="badge badge-exp">منتهي</span>`
         : `<span class="badge badge-ok">نشط</span>`;
-    const expText = l.expires_at ? new Date(l.expires_at).toLocaleDateString("en-CA") : "مدى الحياة";
+    const expText = l.expires_at ? new Date(l.expires_at).toLocaleDateString("en-CA") : "غير محدد";
     const codeEsc = esc(l.license_code);
+    const planKey = String(l.plan || "pro").toLowerCase();
+    const planBadge = planKey === "plus"
+      ? `<span class="badge badge-plus">Plus</span>`
+      : planKey === "vip"
+        ? `<span class="badge badge-vip">VIP</span>`
+        : `<span class="badge badge-pro">${esc(planKey.toUpperCase())}</span>`;
+    const unbinds30 = Number(l.unbinds_30d || 0);
+    const devSub = unbinds30 > 0 ? `<span class="sub-meta">فك ربط 30ي: ${unbinds30}/2</span>` : "";
     return `<tr>
       <td><span class="code-pill">${codeEsc}</span></td>
-      <td>${esc(l.plan)}</td>
+      <td>${planBadge}</td>
       <td>${statusBadge}</td>
-      <td>${Number(l.devices_used || 0)} / ${Number(l.max_devices || 2)}</td>
+      <td>${Number(l.devices_used || 0)} / ${Number(l.max_devices || (planKey === "plus" ? 2 : 3))}${devSub}</td>
+      <td>${formatActivityCell(l.last_seen_at, l.first_seen_at)}</td>
       <td>${expText}</td>
       <td>${esc(l.note || "—")}</td>
       <td style="white-space:nowrap;">
-        <button class="btn-ghost btn-sm" onclick="copyCode('${codeEsc}')">نسخ</button>
-        <button class="btn-ghost btn-sm" onclick="toggleLic('${codeEsc}')">${l.is_active ? "تعطيل" : "تفعيل"}</button>
-        <button class="btn-danger btn-sm" onclick="resetLicDevices('${codeEsc}')">تصفير الأجهزة</button>
+        <button class="btn-ghost btn-sm" data-action="copy" data-code="${codeEsc}">نسخ</button>
+        <button class="btn-ghost btn-sm" data-action="toggle" data-code="${codeEsc}">${l.is_active ? "تعطيل" : "تفعيل"}</button>
+        <button class="btn-danger btn-sm" data-action="reset" data-code="${codeEsc}">تصفير الأجهزة</button>
       </td>
     </tr>`;
   }).join("");
 }
 
-window.copyCode = async (code) => {
-  try { await navigator.clipboard.writeText(code); alert("تم نسخ الكود: " + code); } catch {}
-};
-window.toggleLic = async (code) => {
-  await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "toggle", p_code: code });
-  await Promise.all([loadLicenses(), loadStats()]);
-};
-window.resetLicDevices = async (code) => {
-  if (!confirm("تصفير جميع الأجهزة المرتبطة بهذا الكود؟")) return;
-  await rpc("rudy_admin_licenses", { p_secret: currentSecret, p_action: "reset_devices", p_code: code });
-  await loadLicenses();
-};
+async function loadLicenses() {
+  const data = await adminApi("licenses_list");
+  currentLicenses = Array.isArray(data && data.licenses) ? data.licenses : [];
+  renderLicensesTable();
+}
+
+async function copyCodeWithFeedback(code, btnEl) {
+  try {
+    await navigator.clipboard.writeText(code);
+    if (btnEl) {
+      const orig = btnEl.textContent;
+      btnEl.textContent = "✓ نُسخ";
+      setTimeout(() => { btnEl.textContent = orig; }, 1400);
+    }
+  } catch {
+    alert("الكود: " + code);
+  }
+}
+
+document.getElementById("licensesBody").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const code = btn.dataset.code || "";
+  if (!code) return;
+  try {
+    if (action === "copy") {
+      await copyCodeWithFeedback(code, btn);
+    } else if (action === "toggle") {
+      await adminApi("toggle", { p_code: code });
+      await Promise.all([loadLicenses(), loadStats()]);
+    } else if (action === "reset") {
+      if (!confirm("تصفير جميع الأجهزة المرتبطة بهذا الكود؟")) return;
+      await adminApi("reset_devices", { p_code: code });
+      await loadLicenses();
+    }
+  } catch (err) {
+    alert("تعذّر تنفيذ الإجراء: " + (err && err.message ? err.message : "خطأ غير معروف"));
+  }
+});
 
 async function loadStats() {
-  const data = await rpc("rudy_dashboard_stats", { p_secret: currentSecret });
+  const data = await adminApi("dashboard_stats");
   renderStats(data);
 }
 
@@ -416,7 +531,7 @@ async function enterDashboard(secret) {
   document.getElementById("dashBox").classList.remove("hidden");
   loadLicenses().catch(() => {});
   if (autoTimer) clearInterval(autoTimer);
-  autoTimer = setInterval(() => loadStats().catch(() => {}), 20000);
+  autoTimer = setInterval(() => loadStats().catch(() => {}), 60000);
 }
 
 document.getElementById("loginBtn").onclick = async () => {
@@ -426,18 +541,28 @@ document.getElementById("loginBtn").onclick = async () => {
   if (!sec) { err.textContent = "أدخل الرمز السري أولاً"; return; }
   try {
     await enterDashboard(sec);
-  } catch {
-    err.textContent = "الرمز السري غير صحيح أو تعذّر الاتصال بـ Supabase";
+  } catch (e) {
+    if (e && e.status === 429) {
+      err.textContent = "محاولات كثيرة جداً — انتظر بضع دقائق وحاول مجدداً";
+    } else if (e && e.status === 503) {
+      err.textContent = "بوابة الإدارة غير مهيأة (تأكد من إضافة RUDY_ADMIN_SECRET في Supabase)";
+    } else if (e && e.status === 401) {
+      err.textContent = "الرمز السري غير صحيح";
+    } else {
+      err.textContent = "تعذّر الاتصال ببوابة الإدارة (تأكد من نشر rudy-admin-api)";
+    }
   }
 };
 document.getElementById("secretInput").addEventListener("keydown", e => {
   if (e.key === "Enter") document.getElementById("loginBtn").click();
 });
 document.getElementById("refreshBtn").onclick = () => { loadStats(); loadLicenses().catch(() => {}); };
-document.getElementById("reloadLicBtn").onclick = () => loadLicenses();
+document.getElementById("reloadLicBtn").onclick = () => loadLicenses().catch(() => {});
+document.getElementById("licSort").onchange = () => renderLicensesTable();
 document.getElementById("logoutBtn").onclick = () => {
   sessionStorage.removeItem("rudy_admin_secret");
   currentSecret = "";
+  currentLicenses = [];
   if (autoTimer) clearInterval(autoTimer);
   document.getElementById("dashBox").classList.add("hidden");
   document.getElementById("loginBox").classList.remove("hidden");
@@ -464,29 +589,35 @@ document.querySelectorAll(".period-btn").forEach(btn => {
 });
 
 document.getElementById("licPlan").onchange = (e) => {
-  if (e.target.value === "lifetime") document.getElementById("licDays").value = "0";
+  const v = e.target.value;
+  const maxEl = document.getElementById("licMaxDev");
+  if (v === "plus") maxEl.value = "2";
+  else if (v === "pro" || v === "vip") maxEl.value = "3";
 };
 
 document.getElementById("createLicBtn").onclick = async () => {
-  const plan = document.getElementById("licPlan").value;
-  const days = parseInt(document.getElementById("licDays").value, 10) || 0;
-  const maxDev = parseInt(document.getElementById("licMaxDev").value, 10) || 2;
-  const note = document.getElementById("licNote").value.trim();
-  const res = await rpc("rudy_admin_licenses", {
-    p_secret: currentSecret, p_action: "create", p_plan: plan,
-    p_days: days, p_max_devices: maxDev, p_note: note,
-  });
-  if (res && res.ok && res.license) {
-    document.getElementById("createdCode").textContent = res.license.license_code;
-    document.getElementById("createdBox").style.display = "flex";
-    document.getElementById("licNote").value = "";
-    await Promise.all([loadLicenses(), loadStats()]);
+  try {
+    const plan = document.getElementById("licPlan").value;
+    const days = parseInt(document.getElementById("licDays").value, 10) || 0;
+    const maxDev = parseInt(document.getElementById("licMaxDev").value, 10) || 2;
+    const note = document.getElementById("licNote").value.trim();
+    const res = await adminApi("create", {
+      p_plan: plan, p_days: days, p_max_devices: maxDev, p_note: note,
+    });
+    if (res && res.ok && res.license) {
+      document.getElementById("createdCode").textContent = res.license.license_code;
+      document.getElementById("createdBox").style.display = "flex";
+      document.getElementById("licNote").value = "";
+      await Promise.all([loadLicenses(), loadStats()]);
+    }
+  } catch (err) {
+    alert("تعذّر توليد الكود: " + (err && err.message ? err.message : "خطأ غير معروف"));
   }
 };
 
-document.getElementById("copyCreatedBtn").onclick = () => {
+document.getElementById("copyCreatedBtn").onclick = (e) => {
   const code = document.getElementById("createdCode").textContent.trim();
-  if (code) window.copyCode(code);
+  if (code) copyCodeWithFeedback(code, e.currentTarget);
 };
 
 if (currentSecret) {
@@ -498,3 +629,5 @@ if (currentSecret) {
 </script>
 </body>
 </html>
+
+
