@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — rudy</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --border: #263554;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    line-height: 1.7;
+    padding: 32px 18px 60px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 34px 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .lang-btn {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: rgba(56, 189, 248, 0.24); }
+  h2 {
+    font-size: 17px;
+    color: var(--accent);
+    margin: 24px 0 8px;
+  }
+  p, li {
+    color: #e2e8f0;
+    font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+  ul {
+    padding-inline-start: 22px;
+    margin-bottom: 10px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .note {
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .hidden { display: none; }
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div>
+      <h1 id="pageTitle">Privacy Policy — rudy</h1>
+      <div class="meta" id="pageMeta">Effective Date: January 1, 2027 · Publisher: TSMcorp</div>
+    </div>
+    <button id="langToggle" class="lang-btn" type="button">العربية</button>
+  </div>
+
+  <!-- English Section (Default for Microsoft WinGet & International Users) -->
+  <div id="content-en" lang="en" dir="ltr">
+    <p>
+      This Privacy Policy explains how <strong>rudy</strong> (a Windows desktop translation application published by
+      <strong>TSMcorp</strong>) collects, transmits, stores, and protects information when you use the app.
+    </p>
+
+    <h2>1. Text &amp; Clipboard Processing</h2>
+    <ul>
+      <li><strong>On-Demand Translation:</strong> When you press your configured translation shortcut or mouse button, rudy reads only the currently selected text (temporarily using the Windows clipboard and restoring your previous clipboard contents afterward) and sends that text along with translation/explanation instructions over HTTPS to <strong>Google Gemini API</strong> (<code>generativelanguage.googleapis.com</code>).</li>
+      <li><strong>Optional Auto-Translate on Copy:</strong> If you manually enable Clipboard Watch mode (📋), rudy monitors newly copied text to translate it automatically. rudy automatically skips content flagged by Windows password managers (such as <code>ExcludeClipboardContentFromMonitorProcessing</code>) and includes a local secret filter that avoids transmitting passwords, API keys, OTP codes, and payment card numbers.</li>
+      <li><strong>Third-Party AI Processing:</strong> Text sent using your personal Gemini API key goes directly from your device to Google. Under Google's Gemini API Terms, free-tier API keys may allow Google to use submitted content to improve its services and for human review. Do not translate confidential or sensitive personal data with free-tier keys. See <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API Terms of Service</a>.</li>
+      <li><strong>Free Trial Proxy (25 Requests):</strong> If you use rudy without entering your own API key, up to 25 trial requests are routed over HTTPS through rudy's Supabase Edge Function proxy solely to forward the text to Google Gemini and enforce the trial quota. <strong>rudy does not store, log, or retain your translated text on its servers.</strong></li>
+      <li><strong>Optional Screen Snip OCR:</strong> When you capture a screen region for translation, the cropped image is encoded in memory as JPEG (never written to disk as a temporary image file) and sent directly to Google Gemini using your configured API key.</li>
+    </ul>
+
+    <h2>2. Local Data Storage on Your Device</h2>
+    <ul>
+      <li><strong>Settings &amp; Credentials (<code>config.json</code>):</strong> Stored locally in the application folder. Your Gemini API key and any license code are encrypted at rest using <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>) tied to your Windows user account.</li>
+      <li><strong>Local Translation Cache (<code>cache.json</code>):</strong> Short translations (up to 200 entries) are cached locally on your device for faster repeat lookups and offline access. Cache entries expire automatically after 7 days, are encrypted via Windows DPAPI on supported systems, exclude detected secrets, and can be deleted anytime via <em>Settings → Clear Cache</em>.</li>
+      <li><strong>Diagnostic Error Logs (<code>rudy.log</code>):</strong> Stores technical application errors only. Translated text, clipboard contents, and API keys are never written to log files.</li>
+    </ul>
+
+    <h2>3. Anonymous Usage Statistics &amp; Device Identifiers</h2>
+    <ul>
+      <li><strong>Optional Anonymous Telemetry:</strong> To monitor app stability and feature usage, rudy may send lightweight anonymous events (app version, event type such as translation or error code, and feature category) to TSMcorp's Supabase backend. <strong>No translated text, clipboard content, or API keys are ever included.</strong></li>
+      <li><strong>Opt-Out Control:</strong> You can disable anonymous usage statistics during first-run onboarding or at any time in <em>Settings → Status &amp; Key</em>. Disabling telemetry immediately stops all telemetry requests and clears the telemetry identifier.</li>
+      <li><strong>One-Way Hashed Device IDs:</strong> Where a device identifier is required (for enabled telemetry, enforcing the 25-request Free Trial limit, or verifying device limits on an active subscription license), rudy derives a domain-separated, one-way <strong>SHA-256 hash</strong> from Windows <code>MachineGuid</code>. The original Windows identifier is never transmitted and cannot be reconstructed from the hash.</li>
+    </ul>
+
+    <h2>4. Update Checks</h2>
+    <p>
+      At startup or when you click <em>Check Updates</em>, rudy fetches a static <code>version.json</code> file from
+      GitHub (<code>raw.githubusercontent.com/TSMcorp/rudy/main/version.json</code>) to check if a newer release is available.
+      No personal data is sent in this request.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      Uninstalling rudy via Windows removes all locally stored application files (<code>config.json</code>, <code>cache.json</code>,
+      and <code>rudy.log</code>). You can also clear the local translation cache or remove your saved API key at any time inside Settings.
+      We do not sell, rent, or share user data with third-party advertisers or data brokers.
+    </p>
+
+    <h2>6. Contact Us</h2>
+    <p>
+      If you have questions or privacy requests, please contact us at
+      <a href="mailto:rudyfortranslation@gmail.com">rudyfortranslation@gmail.com</a>
+      or open an issue at <a href="https://github.com/TSMcorp/rudy/issues" target="_blank" rel="noopener">github.com/TSMcorp/rudy/issues</a>.
+    </p>
+  </div>
+
+  <!-- Arabic Section -->
+  <div id="content-ar" class="hidden" lang="ar" dir="rtl">
+    <p>
+      توضح سياسة الخصوصية هذه كيفية تعامل تطبيق <strong>rudy</strong> (مترجم ويندوز الفوري الصادر عن <strong>TSMcorp</strong>)
+      مع النصوص والبيانات المخزنة محلياً والاتصالات الشبكية عند استخدامك للتطبيق.
+    </p>
+
+    <h2>1. معالجة النصوص والحافظة</h2>
+    <ul>
+      <li><strong>الترجمة عند الطلب:</strong> عند ضغط اختصار الترجمة أو زر الفأرة المخصّص، يقرأ rudy النص المظلّل فقط (عبر الحافظة مؤقتاً مع استعادة محتواها السابق تلقائياً) ويرسله مع تعليمات الترجمة أو الشرح عبر اتصال مشفّر HTTPS إلى <strong>Google Gemini API</strong> (<code>generativelanguage.googleapis.com</code>).</li>
+      <li><strong>الترجمة التلقائية عند النسخ (اختيارية):</strong> عند تفعيل زر مراقبة الحافظة (📋) يدوياً، يراقب rudy النصوص المنسوخة حديثاً لترجمتها تلقائياً، مع احترام علامات مدراء كلمات المرور في ويندوز وتطبيق فلتر محلي لتجاهل كلمات المرور ومفاتيح API ورموز التحقق وأرقام البطاقات.</li>
+      <li><strong>معالجة Google Gemini:</strong> عند استخدام مفتاح API الشخصي، تُرسل النصوص مباشرة من جهازك إلى Google. وفق شروط Google لمفاتيح الباقة المجانية، قد تستخدم Google النصوص المرسلة لتحسين خدماتها ومراجعتها؛ لذا يُنصح بعدم ترجمة بيانات حساسة أو سرية عبر الباقة المجانية.</li>
+      <li><strong>وضع التجربة المجانية (25 طلباً):</strong> عند استخدام التطبيق بدون مفتاح شخصي، تمر طلبات التجربة عبر خادم وسيط (Supabase Edge Function) لتوجيه الطلب إلى Google Gemini وضبط عداد الـ 25 طلباً فقط. <strong>لا يقوم rudy بتخزين أو تسجيل النصوص المترجمة على خوادمه إطلاقاً.</strong></li>
+      <li><strong>قصّ وترجمة الشاشة (اختياري):</strong> تُعالج اللقطة داخل الذاكرة بصيغة JPEG دون حفظ صور مؤقتة على القرص وتُرسل مباشرة إلى Google Gemini باستخدام مفتاحك.</li>
+    </ul>
+
+    <h2>2. التخزين المحلي على جهازك</h2>
+    <ul>
+      <li><strong>الإعدادات والمفاتيح (<code>config.json</code>):</strong> تُحفظ محلياً في مجلد البرنامج، ويُشفّر مفتاح Gemini API وأكواد التراخيص عبر حماية ويندوز <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>) المرتبطة بحساب المستخدم.</li>
+      <li><strong>ذاكرة الترجمة المحلية (<code>cache.json</code>):</strong> يحتفظ التطبيق بآخر 200 ترجمة قصيرة محلياً لتسريع التكرار والعمل عند انقطاع الإنترنت، وتُشفّر عبر DPAPI على ويندوز، وتنتهي صلاحيتها تلقائياً بعد 7 أيام، ولا تحفظ الأسرار المكتشفة، ويمكن مسحها في أي وقت من <em>الإعدادات ← مسح الكاش</em>.</li>
+      <li><strong>سجل الأخطاء التقنية (<code>rudy.log</code>):</strong> يسجل الأخطاء البرمجية فقط ولا يُكتب فيه أي نص مترجم أو مفتاح API.</li>
+    </ul>
+
+    <h2>3. الإحصائيات المجهولة ومعرّفات الجهاز</h2>
+    <ul>
+      <li><strong>القياس الصامت الاختياري:</strong> يرسل rudy إحصائيات استخدام مجهولة وخفيفة (إصدار التطبيق، نوع الحدث مثل ترجمة أو رمز خطأ، وفئة الميزة) دون إرسال أي نص مترجم أو محتوى حافظة أو مفتاح API.</li>
+      <li><strong>حق الإيقاف الكامل:</strong> يمكنك إيقاف الإحصائيات المجهولة من شاشة البدء الأول أو في أي وقت من <em>الإعدادات ← الحالة والتفعيل</em>، فيتوقف الإرسال فوراً ويُحذف معرّف القياس.</li>
+      <li><strong>معرّف مشفّر أحادي الاتجاه:</strong> عند الحاجة لمعرّف جهاز (للإحصائيات المفعّلة، أو ضبط حد الـ 25 طلباً للتجربة المجانية، أو التحقق من حد الأجهزة في الاشتراك)، يولّد rudy بصمة <strong>SHA-256</strong> أحادية الاتجاه مشتقة من <code>MachineGuid</code> لكل غرض على حدة، ولا يمكن عكسها لاسترجاع المعرّف الأصلي.</li>
+    </ul>
+
+    <h2>4. فحص التحديثات</h2>
+    <p>
+      يفحص التطبيق ملف <code>version.json</code> الثابت على GitHub لمعرفة توفر إصدار جديد فقط دون إرسال أي بيانات شخصية.
+    </p>
+
+    <h2>5. الحذف وإلغاء التثبيت</h2>
+    <p>
+      عند إلغاء تثبيت rudy من ويندوز تُحذف جميع الملفات المحلية (<code>config.json</code> و<code>cache.json</code> و<code>rudy.log</code>).
+      ولا نبيع أو نشارك أي بيانات مستخدمين مع جهات إعلانية أو وسطاء بيانات.
+    </p>
+
+    <h2>6. التواصل</h2>
+    <p>
+      لأي استفسار حول الخصوصية، تواصل معنا عبر
+      <a href="mailto:rudyfortranslation@gmail.com">rudyfortranslation@gmail.com</a>
+      أو عبر <a href="https://github.com/TSMcorp/rudy/issues" target="_blank" rel="noopener">github.com/TSMcorp/rudy/issues</a>.
+    </p>
+  </div>
+
+  <footer>
+    <span>© 2027 TSMcorp — rudy Instant Translator</span>
+    <span><a href="https://tsmcorp.github.io/rudy/">Home</a> · <a href="https://github.com/TSMcorp/rudy">GitHub</a></span>
+  </footer>
+</div>
+
+<script>
+const btn = document.getElementById("langToggle");
+const enDiv = document.getElementById("content-en");
+const arDiv = document.getElementById("content-ar");
+const titleEl = document.getElementById("pageTitle");
+const metaEl = document.getElementById("pageMeta");
+let isAr = false;
+
+btn.addEventListener("click", () => {
+  isAr = !isAr;
+  document.documentElement.lang = isAr ? "ar" : "en";
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  enDiv.classList.toggle("hidden", isAr);
+  arDiv.classList.toggle("hidden", !isAr);
+  titleEl.textContent = isAr ? "سياسة الخصوصية — rudy" : "Privacy Policy — rudy";
+  metaEl.textContent = isAr
+    ? "تاريخ السريان: 1 يناير 2027 · الناشر: TSMcorp"
+    : "Effective Date: January 1, 2027 · Publisher: TSMcorp";
+  btn.textContent = isAr ? "English" : "العربية";
+});
+</script>
+</body>
+</html>
