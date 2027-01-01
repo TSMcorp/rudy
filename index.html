@@ -367,12 +367,12 @@
     </header>
 
     <section class="card hero">
-      <div id="versionBadge" class="badge">الإصدار v1.9.7 • Windows 10 / 11 (64-bit) • 25 ترجمة تجريبية فورية</div>
+      <div id="versionBadge" class="badge">الإصدار v1.9.9 • Windows 10 / 11 (64-bit) • 25 ترجمة تجريبية فورية</div>
       <h1 id="heroTitle">ظلّل النص. اضغط F2. افهم فوراً.</h1>
       <p id="heroSubtitle" class="subtitle">مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. جرّبه فوراً بـ 25 ترجمة مجانية بدون مفتاح API — يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.</p>
 
       <div class="cta-row">
-        <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe">⬇ تحميل rudy لنظام ويندوز (v1.9.7)</a>
+        <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe">⬇ تحميل rudy لنظام ويندوز (v1.9.9)</a>
         <a id="vtBtn" class="vt-btn hidden" href="#" target="_blank" rel="noopener noreferrer">🛡️ تقرير فحص VirusTotal</a>
       </div>
 
@@ -433,7 +433,7 @@
     </section>
 
     <section class="card">
-      <h2 id="notesTitle">ما الجديد في الإصدار v1.9.7</h2>
+      <h2 id="notesTitle">ما الجديد في الإصدار v1.9.9</h2>
       <div id="notesBox" class="notes-list">• 🎁 تجربة مجانية فورية: 25 ترجمة مجانية فور التثبيت بدون الحاجة لمفتاح API، مع إمكانية إضافة مفتاحك المجاني في أي وقت لاستخدام يومي أكبر.
 • 🗑 زر «مسح الكاش» في الإعدادات لحذف الترجمات المحفوظة بضغطة زر.
 • 🔒 حماية أفضل للحافظة وخصوصيتك، مع تحسينات في الاختصارات وحفظ بطاقات المشاركة الطويلة.</div>
@@ -441,6 +441,7 @@
 
     <footer>
       <span>rudy Desktop Translator • TSMcorp</span>
+      <a id="privacyLink" href="privacy.html">سياسة الخصوصية</a>
       <a href="https://github.com/TSMcorp/rudy/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
       <a href="mailto:rudyfortranslation@gmail.com">rudyfortranslation@gmail.com</a>
     </footer>
@@ -453,7 +454,7 @@
       const ALLOWED_DL_PREFIX = "https://github.com/TSMcorp/rudy/";
       const ALLOWED_VT_PREFIX = "https://www.virustotal.com/";
 
-      let currentVersion = "1.9.7";
+      let currentVersion = "1.9.9";
       let currentDownloadUrl = "https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe";
       let currentVtUrl = VIRUSTOTAL_URL;
       let remoteNotes = "";
@@ -462,6 +463,7 @@
         en: {
           dir: "ltr",
           toggleLabel: "العربية",
+          privacyLabel: "Privacy Policy",
           pageTitle: "rudy — Instant Desktop Translator for Windows",
           badge: function (v) { return "v" + v + " • Windows 10 / 11 (64-bit) • 25 Free Trial Translations"; },
           heroTitle: "Highlight. Press F2. Understand Instantly.",
@@ -525,6 +527,7 @@
         ar: {
           dir: "rtl",
           toggleLabel: "English",
+          privacyLabel: "سياسة الخصوصية",
           pageTitle: "rudy — مترجم ويندوز الفوري",
           badge: function (v) { return "الإصدار v" + v + " • Windows 10 / 11 (64-bit) • 25 ترجمة تجريبية فورية"; },
           heroTitle: "ظلّل النص. اضغط F2. افهم فوراً.",
@@ -666,6 +669,7 @@
         document.title = t.pageTitle;
 
         setText("langToggle", t.toggleLabel);
+        setText("privacyLink", t.privacyLabel);
         setText("versionBadge", t.badge(currentVersion));
         setText("heroTitle", t.heroTitle);
         setText("heroSubtitle", t.heroSubtitle);
