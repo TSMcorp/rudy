@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>rudy — مترجم ويندوز الفوري</title>
   <link rel="icon" type="image/jpeg" href="icon.jpeg" />
-  <meta name="description" content="Free lightweight Windows translator powered by Gemini. Highlight text anywhere and press F2 for instant translation, smart PDF formatting, Explain Mode, and 30-language UI." />
+  <meta name="description" content="Free lightweight Windows translator powered by Gemini. Includes 25 instant free trial translations with no API key required — highlight text anywhere and press F2." />
   <meta property="og:title" content="rudy — Instant Desktop Translator" />
-  <meta property="og:description" content="Highlight text anywhere in Windows (PDF, browser, apps) and press F2 for instant translation & Explain Mode. Free, private, 30 languages." />
+  <meta property="og:description" content="Highlight text anywhere in Windows (PDF, browser, apps) and press F2. Starts with 25 free trial translations — no API key required upfront." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tsmcorp.github.io/rudy/" />
   <meta property="og:image" content="https://tsmcorp.github.io/rudy/icon.jpeg" />
@@ -47,7 +47,7 @@
 
     .wrap {
       width: 100%;
-      max-width: 820px;
+      max-width: 920px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -129,7 +129,7 @@
     .subtitle {
       color: var(--muted);
       font-size: 15.5px;
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 24px;
     }
 
@@ -305,7 +305,7 @@
 
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
     }
 
@@ -326,6 +326,115 @@
       color: var(--muted);
       font-size: 13.5px;
     }
+
+    /* --- 3 Pricing Comparison Boxes (Free / Plus / Pro) --- */
+    .pricing-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pricing-head h2 { margin-bottom: 2px; }
+    .pricing-sub { color: var(--muted); font-size: 13.5px; }
+
+    .cycle-bar {
+      display: inline-flex;
+      background: #0d111a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .cycle-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .cycle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .plan-box {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-box.plan-pro {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.16), var(--subcard) 48%);
+      border: 2px solid #3b82f6;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.18);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      align-self: flex-start;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .plan-badge.free { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .plan-badge.plus { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .plan-badge.pro { background: var(--accent); color: #ffffff; }
+
+    .plan-name { font-size: 18px; font-weight: 800; color: #ffffff; }
+    .plan-price { font-size: 24px; font-weight: 800; color: var(--accent-text); line-height: 1.2; }
+    .plan-box.plan-free .plan-price { color: var(--green-text); }
+    .plan-saving { font-size: 12px; color: var(--muted); min-height: 18px; }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #e4e4ec;
+      flex: 1;
+    }
+
+    .plan-cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 6px;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+
+    .plan-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+    .plan-cta.free { background: rgba(34, 197, 94, 0.18); color: var(--green-text); border: 1px solid var(--green-border); }
+    .plan-cta.plus { background: #1e293b; color: #f8fafc; border: 1px solid #3b82f6; }
+    .plan-cta.pro { background: #16a34a; color: #ffffff; }
 
     .notes-list {
       white-space: pre-line;
@@ -367,16 +476,16 @@
     </header>
 
     <section class="card hero">
-      <div id="versionBadge" class="badge">الإصدار v1.9.5 • Windows 10 / 11 (64-bit) • يدعم 30 لغة</div>
+      <div id="versionBadge" class="badge">الإصدار v1.9.9 • Windows 10 / 11 (64-bit) • 25 ترجمة تجريبية فورية</div>
       <h1 id="heroTitle">ظلّل النص. اضغط F2. افهم فوراً.</h1>
-      <p id="heroSubtitle" class="subtitle">مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.</p>
+      <p id="heroSubtitle" class="subtitle">مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. جرّبه فوراً بـ 25 ترجمة مجانية بدون مفتاح API — يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.</p>
 
       <div class="cta-row">
-        <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe">⬇ تحميل rudy لنظام ويندوز (v1.9.5)</a>
+        <a id="downloadBtn" class="dl-btn" href="https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe">⬇ تحميل rudy لنظام ويندوز (v1.9.9)</a>
         <a id="vtBtn" class="vt-btn hidden" href="#" target="_blank" rel="noopener noreferrer">🛡️ تقرير فحص VirusTotal</a>
       </div>
 
-      <p id="heroMeta" class="meta">مجاني 100% • خصوصية عالية (مفتاح API خاص بك) • مشفّر محلياً بحماية ويندوز DPAPI</p>
+      <p id="heroMeta" class="meta">🎁 25 ترجمة مجانية فور التثبيت بدون مفتاح API • أو أضف مفتاحك المجاني لحصة يومية أكبر (مشفّر محلياً بـ DPAPI)</p>
 
       <div id="demoWrap" class="demo-wrap">
         <video id="demoVideo" src="demo.mp4" data-src="demo.mp4" autoplay loop muted playsinline controls></video>
@@ -412,13 +521,27 @@
     </section>
 
     <section class="card">
-      <h2 id="setupTitle">التثبيت والتفعيل في دقيقة واحدة</h2>
+      <h2 id="setupTitle">ابدأ الترجمة في ثوانٍ</h2>
       <ol id="setupSteps" class="steps">
         <li>حمّل ملف <strong>rudy-setup.exe</strong> من الزر بالأعلى وثبّته على جهازك.</li>
-        <li>احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</li>
-        <li>اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصق المفتاح.</li>
-        <li>ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> (أو اختصارك المفضل) للترجمة الفورية.</li>
+        <li>جرّبه فوراً: ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> — لديك <strong>25 ترجمة مجانية فورية</strong> بدون الحاجة لمفتاح API.</li>
+        <li>لاستخدام يومي أكبر بعد التجربة: احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>، ثم اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصقه.</li>
       </ol>
+    </section>
+
+    <section class="card" id="pricing">
+      <div class="pricing-head">
+        <div>
+          <h2 id="pricingTitle">قارن بين الباقات (المجاني / Plus / Pro)</h2>
+          <p id="pricingSub" class="pricing-sub">النسخة المجانية متكاملة وتكفي أغلب المستخدمين يومياً — وتقدر تجرّب Pro مجاناً لمدة 7 أيام بدون بطاقة</p>
+        </div>
+        <div class="cycle-bar" role="group" aria-label="Billing Cycle">
+          <button type="button" class="cycle-btn active" data-cycle="yearly" id="cycYearly">السنوي (وفّر 36%)</button>
+          <button type="button" class="cycle-btn" data-cycle="quarterly" id="cycQuarterly">3 شهور (وفّر 20%)</button>
+          <button type="button" class="cycle-btn" data-cycle="monthly" id="cycMonthly">شهري</button>
+        </div>
+      </div>
+      <div id="pricingGrid" class="pricing-grid"></div>
     </section>
 
     <section class="card">
@@ -434,14 +557,15 @@
     </section>
 
     <section class="card">
-      <h2 id="notesTitle">ما الجديد في الإصدار v1.9.5</h2>
-      <div id="notesBox" class="notes-list">• واجهة كاملة بـ 30 لغة مع دعم تلقائي لاتجاه اليمين لليسار (RTL) للعربية والفارسية والعبرية.
-• تنسيق الأسطر الذكي التلقائي للـ PDF والشعر والحوار والأكواد.
-• الشفافية الذكية عند التثبيت (📌)، مثال استخدام للكلمة (💬)، وتصدير/استيراد الإعدادات (📤/📥).</div>
+      <h2 id="notesTitle">ما الجديد في الإصدار v1.9.9</h2>
+      <div id="notesBox" class="notes-list">• 🎁 تجربة مجانية فورية: 25 ترجمة مجانية فور التثبيت بدون الحاجة لمفتاح API، مع إمكانية إضافة مفتاحك المجاني في أي وقت لاستخدام يومي أكبر.
+• 🗑 زر «مسح الكاش» في الإعدادات لحذف الترجمات المحفوظة بضغطة زر.
+• 🔒 حماية أفضل للحافظة وخصوصيتك، مع تحسينات في الاختصارات وحفظ بطاقات المشاركة الطويلة.</div>
     </section>
 
     <footer>
       <span>rudy Desktop Translator • TSMcorp</span>
+      <a id="privacyLink" href="privacy.html">سياسة الخصوصية</a>
       <a href="https://github.com/TSMcorp/rudy/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
       <a href="mailto:rudyfortranslation@gmail.com">rudyfortranslation@gmail.com</a>
     </footer>
@@ -454,22 +578,155 @@
       const ALLOWED_DL_PREFIX = "https://github.com/TSMcorp/rudy/";
       const ALLOWED_VT_PREFIX = "https://www.virustotal.com/";
 
-      let currentVersion = "1.9.5";
+      let currentVersion = "1.9.9";
       let currentDownloadUrl = "https://github.com/TSMcorp/rudy/releases/latest/download/rudy-setup.exe";
       let currentVtUrl = VIRUSTOTAL_URL;
       let remoteNotes = "";
+      let currentCycle = "yearly";
+
+      const PRICING = {
+        ar: {
+          title: "قارن بين الباقات (المجاني / Plus / Pro)",
+          sub: "النسخة المجانية متكاملة وتكفي أغلب المستخدمين يومياً — وتقدر تجرّب Pro مجاناً لمدة 7 أيام بدون بطاقة",
+          cycles: { yearly: "السنوي (وفّر 36%)", quarterly: "3 شهور (وفّر 20%)", monthly: "شهري" },
+          tiers: [
+            {
+              key: "free",
+              badge: "قوي ومجاني للأبد",
+              name: "المجاني — Free",
+              prices: {
+                yearly: ["0 ر.س", "مجاني بالكامل للأبد بدون إعلانات"],
+                quarterly: ["0 ر.س", "مجاني بالكامل للأبد بدون إعلانات"],
+                monthly: ["0 ر.س", "مجاني بالكامل للأبد بدون إعلانات"]
+              },
+              features: [
+                "🎁 25 ترجمة تجريبية فورية + استخدام مجاني مفتوح بمفتاحك الشخصي (حتى 1,500 طلب/يوم)",
+                "⚡ ترجمة فورية بالاختصار أو زر الفأرة + بث مباشر للنصوص الطويلة (Streaming)",
+                "💡 وضع «اشرح لي» + أمثلة استخدام 💬 + فك الاختصارات الشائعة (KPI, ROI…)",
+                "📄 تنسيق ذكي للـ PDF والشعر والأكواد + تنظيف واتساب وتلقرام + نسخ جداول Excel",
+                "🔒 حفظ واستعادة الحافظة كاملة + فلتر كلمات المرور + 5 ثيمات + 30 لغة + قاموس أوفلاين"
+              ],
+              cta: "⬇ حمّل المجاني الآن",
+              ctaType: "download"
+            },
+            {
+              key: "plus",
+              badge: "للعمل والدراسة",
+              name: "بلس — Plus",
+              prices: {
+                yearly: ["39 ر.س / سنة", "3.25 ر.س شهرياً • وفّر 35%"],
+                quarterly: ["12 ر.س / 3 شهور", "4 ر.س شهرياً • وفّر 20%"],
+                monthly: ["5 ر.س / شهر", "اشتراك شهري مرن"]
+              },
+              features: [
+                "✓ كل مميزات الباقة المجانية، بالإضافة إلى:",
+                "✨ زر «دقة أعلى» (Deep Boost) + نبرة تلقائية حسب البرنامج (Outlook / VS Code / Discord / PDF)",
+                "🧰 شريط الأدوات الذكي: تعديل النص ✎، تغيير لغة الهدف، ترجمة عكسية ⇄، بسّطها 🧒، النبرة 🎭، التلخيص 📝",
+                "📚 تقسيم ذكي لترجمة النصوص الطويلة حتى 25,000 حرف (5× المجاني)",
+                "👤 حتى 5 ملفات شخصية (Profiles) + 📊 بطاقة الأثر الشهري • يعمل على جهازين"
+              ],
+              cta: "قريباً في v2.0 — حمّل rudy الآن",
+              ctaType: "download"
+            },
+            {
+              key: "pro",
+              badge: "الأكثر طلباً ⭐ • 7 أيام مجاناً",
+              name: "برو — Pro",
+              prices: {
+                yearly: ["69 ر.س / سنة", "5.75 ر.س شهرياً • وفّر 36%"],
+                quarterly: ["22 ر.س / 3 شهور", "7.3 ر.س شهرياً • وفّر 19%"],
+                monthly: ["9 ر.س / شهر", "فرق 4 ر.س فقط عن بلس!"]
+              },
+              features: [
+                "✓ كل مميزات المجاني و Plus، بالإضافة إلى:",
+                "🎁 تجربة مجانية كاملة 7 أيام على Pro بدون بطاقة بنكية (بضغطة زر داخل التطبيق)",
+                "🎮 وضع الألعاب الحي (Alt+G): ترجمة متجددة فوق الألعاب بـ WinRT OCR المحلي أو Vision بدون حجب النقرات",
+                "📷 قصّ وترجمة الشاشة (F4): ترجمة فوق فقاعات المانجا مع مسح الحبر وحماية الرسم (ONNX)",
+                "📚 مترجم فصول المانجا الكامل (مجلد / CBZ / PDF) • 3 أجهزة مع فك ربط ذاتي"
+              ],
+              cta: "🎁 حمّل وجرّب Pro مجاناً 7 أيام",
+              ctaType: "download"
+            }
+          ]
+        },
+        en: {
+          title: "Compare Plans (Free / Plus / Pro)",
+          sub: "The Free edition is genuinely complete for daily use — and you can try Pro free for 7 days with no card required",
+          cycles: { yearly: "Yearly (-36%)", quarterly: "3 Months (-20%)", monthly: "Monthly" },
+          tiers: [
+            {
+              key: "free",
+              badge: "Powerful & Free Forever",
+              name: "Free",
+              prices: {
+                yearly: ["$0", "100% free forever, zero ads"],
+                quarterly: ["$0", "100% free forever, zero ads"],
+                monthly: ["$0", "100% free forever, zero ads"]
+              },
+              features: [
+                "🎁 25 instant free trial translations + free BYOK Gemini key (up to 1,500 req/day)",
+                "⚡ Instant shortcut or mouse-button translation + live SSE streaming for long text",
+                "💡 Explain Mode + real-world Usage Examples 💬 + acronym decoder (KPI, ROI…)",
+                "📄 Smart PDF, poetry & code formatting + chat cleaner + Excel table-aware copy",
+                "🔒 Full clipboard restore & password filter + 5 themes + 30 UI languages + offline dict"
+              ],
+              cta: "⬇ Download Free Now",
+              ctaType: "download"
+            },
+            {
+              key: "plus",
+              badge: "Work & Study",
+              name: "Plus",
+              prices: {
+                yearly: ["$10.5 / yr", "39 SAR/yr • Save 35%"],
+                quarterly: ["$3.2 / 3 mo", "12 SAR/3 mo • Save 20%"],
+                monthly: ["$1.5 / mo", "5 SAR/mo • Flexible monthly"]
+              },
+              features: [
+                "✓ Everything in Free, plus:",
+                "✨ Deep Accuracy Boost + App-Aware Tone (Outlook, VS Code, Discord, PDF)",
+                "🧰 Pro Toolbar: Edit ✎, Target Switcher, Back-Translate ⇄, ELI5 🧒, Tone 🎭 & Summary 📝",
+                "📚 Smart Split for long passages up to 25,000 characters (5× Free)",
+                "👤 Up to 5 User Profiles + 📊 Monthly Impact Card • 2 devices"
+              ],
+              cta: "Coming in v2.0 — Download rudy",
+              ctaType: "download"
+            },
+            {
+              key: "pro",
+              badge: "Most Popular ⭐ • 7-Day Free Trial",
+              name: "Pro",
+              prices: {
+                yearly: ["$18.5 / yr", "69 SAR/yr • Save 36%"],
+                quarterly: ["$5.9 / 3 mo", "22 SAR/3 mo • Save 19%"],
+                monthly: ["$2.5 / mo", "9 SAR/mo • All-in-One"]
+              },
+              features: [
+                "✓ Everything in Free & Plus, plus:",
+                "🎁 Full 7-day Pro free trial with no credit card required (1-click inside app)",
+                "🎮 Live Game HUD (Alt+G): real-time click-through subtitles via WinRT OCR or Vision",
+                "📷 Screen Snip OCR (F4): in-place manga/comic translation with local ONNX ink cleaner",
+                "📚 Batch Manga Chapter Translator (Folder / CBZ / PDF) • 3 devices + self-unbind"
+              ],
+              cta: "🎁 Download & Try Pro Free 7 Days",
+              ctaType: "download"
+            }
+          ]
+        }
+      };
 
       const COPY = {
         en: {
           dir: "ltr",
           toggleLabel: "العربية",
+          privacyLabel: "Privacy Policy",
           pageTitle: "rudy — Instant Desktop Translator for Windows",
-          badge: function (v) { return "v" + v + " • Windows 10 / 11 (64-bit) • 30 Languages"; },
+          badge: function (v) { return "v" + v + " • Windows 10 / 11 (64-bit) • 25 Free Trial Translations"; },
           heroTitle: "Highlight. Press F2. Understand Instantly.",
-          heroSubtitle: "A fast, private Windows tray translator powered by Gemini. Translates PDFs, browsers, chats, and apps without losing your clipboard — with Explain Mode and a full 30-language interface.",
+          heroSubtitle: "A fast, private Windows tray translator powered by Gemini. Start immediately with 25 free trial translations — no API key needed upfront. Translates PDFs, browsers, chats, and apps without losing your clipboard.",
           dlBtn: function (v) { return "⬇ Download rudy for Windows (v" + v + ")"; },
           vtBtn: "🛡️ VirusTotal Scan Report",
-          heroMeta: "100% Free • Privacy-First (BYOK) • Encrypted locally via Windows DPAPI",
+          heroMeta: "🎁 25 Free Trial Translations Right After Install • Add Your Free Personal Key Anytime (Encrypted via DPAPI)",
           trustTitle: "First time installing? Edge & Windows SmartScreen notice",
           trustIntro: "Because rudy is an independent freeware app without a paid Microsoft code-signing certificate yet, Edge or Windows may ask you to confirm the download:",
           edgeTitle: "1. If Microsoft Edge blocks the download",
@@ -483,12 +740,11 @@
             'Click <strong>More info</strong> under the message.',
             'Click <strong>Run anyway</strong> to start the installer.'
           ],
-          setupTitle: "Setup & Activation in 1 Minute",
+          setupTitle: "Start Translating in Seconds",
           steps: [
             'Download and install <strong>rudy-setup.exe</strong> using the button above.',
-            'Get a free Gemini API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.',
-            'Right-click the <strong>rudy</strong> icon in your system tray (next to the clock) → <strong>⚙ Settings</strong> → <strong>🔑 Activation</strong> and paste your key.',
-            'Highlight any text anywhere and press <span class="kbd">F2</span> (or your custom shortcut) to translate instantly.'
+            'Try it right away: highlight any text anywhere and press <span class="kbd">F2</span> — includes <strong>25 free trial translations</strong> with no API key required.',
+            'For higher daily usage later: get a free Gemini API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>, then right-click the <strong>rudy</strong> tray icon → <strong>⚙ Settings</strong> → <strong>🔑 Activation</strong> and paste your key.'
           ],
           featuresTitle: "Why People Use rudy Daily",
           features: [
@@ -519,21 +775,22 @@
           ],
           notesTitle: function (v) { return "What's New in v" + v; },
           defaultNotesList: [
-            "• Full 30-language UI localization with automatic RTL layout for Arabic, Persian, and Hebrew.",
-            "• Smart automatic line formatting for PDFs, poetry, dialogues, and code.",
-            "• Auto-dim when pinned (📌), 1-line word usage examples (💬), and safe settings export/import (📤/📥)."
+            "• 🎁 Instant Free Trial: 25 free translations right after install — no API key needed upfront (add your own free key anytime for a larger daily quota).",
+            "• 🗑 New 'Clear Cache' button in Settings to clear saved translations in one click.",
+            "• 🔒 Safer clipboard handling and stronger privacy, plus smoother shortcuts and long shareable cards."
           ]
         },
         ar: {
           dir: "rtl",
           toggleLabel: "English",
+          privacyLabel: "سياسة الخصوصية",
           pageTitle: "rudy — مترجم ويندوز الفوري",
-          badge: function (v) { return "الإصدار v" + v + " • Windows 10 / 11 (64-bit) • يدعم 30 لغة"; },
+          badge: function (v) { return "الإصدار v" + v + " • Windows 10 / 11 (64-bit) • 25 ترجمة تجريبية فورية"; },
           heroTitle: "ظلّل النص. اضغط F2. افهم فوراً.",
-          heroSubtitle: "مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.",
+          heroSubtitle: "مترجم سطح مكتب سريع ومجاني يعمل بهدوء بجانب الساعة في ويندوز. جرّبه فوراً بـ 25 ترجمة مجانية بدون مفتاح API — يترجم من ملفات PDF والمتصفح والمحادثات دون مسح حافظتك، مع وضع «اشرح لي» وواجهة كاملة بـ 30 لغة.",
           dlBtn: function (v) { return "⬇ تحميل rudy لنظام ويندوز (v" + v + ")"; },
           vtBtn: "🛡️ تقرير فحص VirusTotal",
-          heroMeta: "مجاني 100% • خصوصية عالية (مفتاح API خاص بك) • مشفّر محلياً بحماية ويندوز DPAPI",
+          heroMeta: "🎁 25 ترجمة مجانية فور التثبيت بدون مفتاح API • أو أضف مفتاحك المجاني لحصة يومية أكبر (مشفّر محلياً بـ DPAPI)",
           trustTitle: "تنبيه سريع قبل التحميل (Microsoft Edge وويندوز SmartScreen)",
           trustIntro: "لأن rudy تطبيق مستقل ومجاني لا يحمل شهادة توقيع مدفوعة من مايكروسوفت بعد، قد يطلب منك متصفح Edge أو ويندوز تأكيد التحميل والتشغيل:",
           edgeTitle: "1. إذا أظهر متصفح Edge أن الملف «غير موثوق»",
@@ -547,12 +804,11 @@
             'اضغط <strong>معلومات إضافية (More info)</strong> أسفل الرسالة.',
             'اضغط <strong>التشغيل على أي حال (Run anyway)</strong> لبدء التثبيت.'
           ],
-          setupTitle: "التثبيت والتفعيل في دقيقة واحدة",
+          setupTitle: "ابدأ الترجمة في ثوانٍ",
           steps: [
             'حمّل ملف <strong>rudy-setup.exe</strong> من الزر بالأعلى وثبّته على جهازك.',
-            'احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.',
-            'اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصق المفتاح.',
-            'ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> (أو اختصارك المفضل) للترجمة الفورية.'
+            'جرّبه فوراً: ظلّل أي نص في أي برنامج أو ملف PDF واضغط <span class="kbd">F2</span> — لديك <strong>25 ترجمة مجانية فورية</strong> بدون الحاجة لمفتاح API.',
+            'لاستخدام يومي أكبر بعد التجربة: احصل على مفتاح Gemini API مجاني من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>، ثم اضغط بزر الفأرة الأيمن على أيقونة <strong>rudy</strong> بجانب الساعة ← <strong>⚙ الإعدادات</strong> ← <strong>🔑 التفعيل</strong> وألصقه.'
           ],
           featuresTitle: "أبرز المميزات في rudy",
           features: [
@@ -583,9 +839,9 @@
           ],
           notesTitle: function (v) { return "ما الجديد في الإصدار v" + v; },
           defaultNotesList: [
-            "• واجهة كاملة بـ 30 لغة مع دعم تلقائي لاتجاه اليمين لليسار (RTL) للعربية والفارسية والعبرية.",
-            "• تنسيق الأسطر الذكي التلقائي للـ PDF والشعر والحوار والأكواد.",
-            "• الشفافية الذكية عند التثبيت (📌)، مثال استخدام للكلمة (💬)، وتصدير/استيراد الإعدادات (📤/📥)."
+            "• 🎁 تجربة مجانية فورية: 25 ترجمة مجانية فور التثبيت بدون الحاجة لمفتاح API، مع إمكانية إضافة مفتاحك المجاني في أي وقت لاستخدام يومي أكبر.",
+            "• 🗑 زر «مسح الكاش» في الإعدادات لحذف الترجمات المحفوظة بضغطة زر.",
+            "• 🔒 حماية أفضل للحافظة وخصوصيتك، مع تحسينات في الاختصارات وحفظ بطاقات المشاركة الطويلة."
           ]
         }
       };
@@ -603,6 +859,15 @@
         try {
           window.localStorage.setItem("rudy_lang", val);
         } catch (e) {}
+      }
+
+      function pickLocalizedNotes(raw, lang) {
+        if (!raw) return "";
+        var parts = raw.split(/\r?\n\s*---\s*\r?\n/);
+        if (parts.length >= 2) {
+          return (lang === "en" ? parts[1] : parts[0]).trim();
+        }
+        return lang === "ar" ? raw : "";
       }
 
       var currentLang = safeGetLang();
@@ -653,6 +918,35 @@
         if (p && typeof p.catch === "function") p.catch(function () {});
       }
 
+      function renderPricing() {
+        var pr = PRICING[currentLang] || PRICING.ar;
+        setText("pricingTitle", pr.title);
+        setText("pricingSub", pr.sub);
+        setText("cycYearly", pr.cycles.yearly);
+        setText("cycQuarterly", pr.cycles.quarterly);
+        setText("cycMonthly", pr.cycles.monthly);
+
+        document.querySelectorAll(".cycle-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-cycle") === currentCycle);
+        });
+
+        var html = pr.tiers.map(function (tier) {
+          var pair = tier.prices[currentCycle] || tier.prices.yearly;
+          var itemsHtml = tier.features.map(function (f) { return "<li>" + f + "</li>"; }).join("");
+          return (
+            '<div class="plan-box plan-' + tier.key + '">' +
+              '<span class="plan-badge ' + tier.key + '">' + tier.badge + '</span>' +
+              '<div class="plan-name">' + tier.name + '</div>' +
+              '<div class="plan-price">' + pair[0] + '</div>' +
+              '<div class="plan-saving">' + pair[1] + '</div>' +
+              '<ul class="plan-list">' + itemsHtml + '</ul>' +
+              '<a class="plan-cta ' + tier.key + '" href="' + currentDownloadUrl + '">' + tier.cta + '</a>' +
+            '</div>'
+          );
+        }).join("");
+        setHtml("pricingGrid", html);
+      }
+
       function render() {
         var t = COPY[currentLang] || COPY.ar;
         document.documentElement.lang = currentLang;
@@ -660,6 +954,7 @@
         document.title = t.pageTitle;
 
         setText("langToggle", t.toggleLabel);
+        setText("privacyLink", t.privacyLabel);
         setText("versionBadge", t.badge(currentVersion));
         setText("heroTitle", t.heroTitle);
         setText("heroSubtitle", t.heroSubtitle);
@@ -692,15 +987,25 @@
         setText("setupTitle", t.setupTitle);
         setHtml("setupSteps", t.steps.map(function (s) { return "<li>" + s + "</li>"; }).join(""));
 
+        renderPricing();
+
         setText("featuresTitle", t.featuresTitle);
         setHtml("featuresGrid", t.features.map(function (f) {
           return '<div class="feature-box"><div class="feature-title">' + f.title + '</div><div class="feature-desc">' + f.desc + '</div></div>';
         }).join(""));
 
         setText("notesTitle", t.notesTitle(currentVersion));
-        setText("notesBox", (currentLang === "ar" && remoteNotes) ? remoteNotes : t.defaultNotesList.join(String.fromCharCode(10)));
+        var localizedNotes = pickLocalizedNotes(remoteNotes, currentLang);
+        setText("notesBox", localizedNotes || t.defaultNotesList.join(String.fromCharCode(10)));
         updateDemoVideo(currentLang);
       }
+
+      document.querySelectorAll(".cycle-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentCycle = btn.getAttribute("data-cycle") || "yearly";
+          renderPricing();
+        });
+      });
 
       var toggleBtn = document.getElementById("langToggle");
       if (toggleBtn) {
